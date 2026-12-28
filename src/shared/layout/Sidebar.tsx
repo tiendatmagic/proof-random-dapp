@@ -57,18 +57,24 @@ export function Sidebar({
     }
   });
   const [drawerMounted, setDrawerMounted] = useState(mobileOpen);
-  const [drawerClosing, setDrawerClosing] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(mobileOpen);
   const mountedRef = useRef(mobileOpen);
   const closeTimerRef = useRef<number | null>(null);
+  const openRafRef = useRef<number | null>(null);
+  const openedAtRef = useRef<number>(0);
   const onMobileCloseRef = useRef(onMobileClose);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const mobileDialogRef = useRef<HTMLDivElement>(null);
   onMobileCloseRef.current = onMobileClose;
 
-  const clearCloseTimer = useCallback(() => {
+  const clearTimers = useCallback(() => {
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
+    }
+    if (openRafRef.current !== null) {
+      window.cancelAnimationFrame(openRafRef.current);
+      openRafRef.current = null;
     }
   }, []);
 
@@ -86,22 +92,25 @@ export function Sidebar({
 
   useEffect(() => {
     if (mobileOpen) {
-      clearCloseTimer();
+      clearTimers();
+      openedAtRef.current = Date.now();
       mountedRef.current = true;
-      setDrawerClosing(false);
       setDrawerMounted(true);
+      openRafRef.current = window.requestAnimationFrame(() => {
+        openRafRef.current = null;
+        setDrawerVisible(true);
+      });
     } else if (mountedRef.current) {
-      clearCloseTimer();
-      setDrawerClosing(true);
+      clearTimers();
+      setDrawerVisible(false);
       closeTimerRef.current = window.setTimeout(() => {
         mountedRef.current = false;
         setDrawerMounted(false);
-        setDrawerClosing(false);
         closeTimerRef.current = null;
       }, DRAWER_CLOSE_MS);
     }
-    return clearCloseTimer;
-  }, [clearCloseTimer, mobileOpen]);
+    return clearTimers;
+  }, [clearTimers, mobileOpen]);
 
   useEffect(() => {
     if (!drawerMounted) return;
@@ -278,8 +287,8 @@ export function Sidebar({
         createPortal(
           <div
             ref={mobileDialogRef}
-            className={`fixed inset-0 z-[80] select-none lg:hidden ${
-              drawerClosing ? 'pointer-events-none' : ''
+            className={`fixed inset-0 z-[100] select-none lg:hidden ${
+              drawerVisible ? '' : 'pointer-events-none'
             }`}
             role="dialog"
             aria-modal="true"
@@ -287,19 +296,20 @@ export function Sidebar({
           >
             <div
               aria-hidden="true"
-              className={`drawer-backdrop absolute inset-0 touch-manipulation bg-black/50 ${
-                drawerClosing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+              className={`absolute inset-0 touch-manipulation bg-black/50 transition-opacity duration-200 ease-out ${
+                drawerVisible ? 'opacity-100' : 'opacity-0'
               }`}
-              onClick={drawerClosing ? undefined : onMobileClose}
+              onClick={() => {
+                if (!drawerVisible) return;
+                if (Date.now() - openedAtRef.current < 180) return;
+                onMobileClose();
+              }}
             />
 
             <aside
-              style={{
-                animation: drawerClosing
-                  ? `drawerLeftOut ${DRAWER_CLOSE_MS}ms cubic-bezier(0.4, 0, 1, 1) forwards`
-                  : 'drawerLeftIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards',
-              }}
-              className="drawer-panel glass-dialog absolute inset-y-0 left-0 flex h-[100dvh] w-72 max-w-[80vw] flex-col border-r border-slate-200/60 bg-white sm:w-80 dark:border-slate-900/70 dark:bg-slate-950"
+              className={`absolute inset-y-0 left-0 flex h-full w-72 max-w-[80vw] flex-col border-r border-slate-200/60 bg-white shadow-2xl transition-transform duration-200 ease-out sm:w-80 dark:border-slate-900/70 dark:bg-slate-950 ${
+                drawerVisible ? 'translate-x-0' : '-translate-x-full'
+              }`}
             >
               <a
                 href="/"

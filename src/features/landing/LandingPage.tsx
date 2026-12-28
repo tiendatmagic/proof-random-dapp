@@ -55,10 +55,10 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   const latestDraw = recentDraws[0] ?? null;
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen w-full max-w-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <LandingHeader onNavigate={onNavigate} />
 
-      <main>
+      <main className="overflow-x-clip">
         <HeroSection
           stats={stats}
           latestDraw={latestDraw}
