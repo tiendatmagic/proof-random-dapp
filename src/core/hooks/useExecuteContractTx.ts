@@ -18,11 +18,13 @@ import { useNetwork } from '@/core/contexts/network.context';
 import { useToast } from '@/core/contexts/toast.context';
 import { useTxModal } from '@/core/contexts/tx-modal.context';
 import { getExplorerName, getExplorerTxUrl } from '@/core/utils/blockchain.utils';
-import { formatWeb3Error } from '@/core/utils/web3-error.utils';
+import { formatWeb3Error, isRetryableBundlerError } from '@/core/utils/web3-error.utils';
 
 export type TransactionReceipt = Awaited<ReturnType<typeof waitForReceipt>>;
 
 const TX_TOAST_DURATION_MS = 5000;
+const BUNDLER_RETRY_MAX_ATTEMPTS = 3;
+const BUNDLER_RETRY_BASE_DELAY_MS = 1000;
 
 export interface ExecuteTxOptions {
 
@@ -88,10 +90,33 @@ export function useExecuteContractTx() {
         const transaction =
           typeof transactionOrFn === 'function' ? await transactionOrFn() : transactionOrFn;
 
-        const { transactionHash } = await sendTransaction({
-          transaction,
-          account,
-        });
+        let transactionHash: `0x${string}` | undefined;
+        for (let attempt = 1; attempt <= BUNDLER_RETRY_MAX_ATTEMPTS; attempt++) {
+          try {
+            const result = await sendTransaction({
+              transaction,
+              account,
+            });
+            transactionHash = result.transactionHash;
+            break;
+          } catch (sendErr) {
+            if (isRetryableBundlerError(sendErr) && attempt < BUNDLER_RETRY_MAX_ATTEMPTS) {
+              console.warn(
+                `[useExecuteContractTx] Transient bundler error (attempt ${attempt}/${BUNDLER_RETRY_MAX_ATTEMPTS}), retrying...`,
+                sendErr,
+              );
+              await new Promise((resolve) =>
+                setTimeout(resolve, BUNDLER_RETRY_BASE_DELAY_MS * attempt),
+              );
+              continue;
+            }
+            throw sendErr;
+          }
+        }
+
+        if (!transactionHash) {
+          throw new Error(t('web3_errors.tx_failed'));
+        }
 
         inFlightRef.current = false;
         setIsPending(false);

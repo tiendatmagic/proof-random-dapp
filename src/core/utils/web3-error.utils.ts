@@ -1,5 +1,22 @@
 export type Web3ErrorContext = 'tx' | 'sign' | 'switch';
 
+export function isRetryableBundlerError(err: unknown): boolean {
+  const errObj = err as { code?: number | string; message?: string; shortMessage?: string } | null;
+  const rawMessage = (errObj?.shortMessage || errObj?.message || String(err ?? '')).trim();
+  const lower = rawMessage.toLowerCase();
+
+  if (lower.includes('nested-bundle check') || lower.includes('retry the user operation')) {
+    return true;
+  }
+
+  return (
+    lower.includes('eth_senduseroperation') &&
+    (lower.includes('-32603') ||
+      lower.includes('internal error') ||
+      lower.includes('temporarily unavailable'))
+  );
+}
+
 export function formatWeb3Error(
   err: unknown,
   t: (key: string, params?: Record<string, string | number>) => string,
@@ -41,6 +58,10 @@ export function formatWeb3Error(
     lower.includes('chain not added')
   ) {
     return t('web3_errors.chain_not_supported');
+  }
+
+  if (isRetryableBundlerError(err)) {
+    return t('web3_errors.network_error');
   }
 
   if (
