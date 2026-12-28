@@ -1,12 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { prepareContractCall, waitForReceipt, type PreparedTransaction } from 'thirdweb';
 import {
   useActiveAccount,
   useActiveWalletChain,
   useActiveWalletConnectionStatus,
-  useSwitchActiveWalletChain,
 } from 'thirdweb/react';
-import { thirdwebClient } from '@/core/config/thirdweb.config';
 import {
   PROOF_RANDOM_DEFAULT_CHAIN_ID,
   clearDashboardStatsCache,
@@ -21,28 +19,16 @@ import {
   type RequestDrawParams,
   type RequestDrawResult,
 } from '@/core/contracts';
+import { thirdwebClient } from '@/core/config/thirdweb.config';
 import { useI18n } from '@/core/contexts/i18n.context';
+import { useNetwork } from '@/core/contexts/network.context';
 import { useExecuteContractTx } from '@/core/hooks/useExecuteContractTx';
-
-const LAST_CHAIN_STORAGE_KEY = 'proof_random_last_chain_id';
-
-function readSavedChainId(): ProofRandomChainId | undefined {
-  if (typeof window === 'undefined') return undefined;
-  try {
-    const raw = window.localStorage.getItem(LAST_CHAIN_STORAGE_KEY);
-    if (!raw) return undefined;
-    const parsed = Number(raw);
-    return isProofRandomSupportedChain(parsed) ? parsed : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 export function useProofRandom() {
   const account = useActiveAccount();
   const activeWalletChain = useActiveWalletChain();
   const connectionStatus = useActiveWalletConnectionStatus();
-  const switchChain = useSwitchActiveWalletChain();
+  const { selectedChain, selectChain } = useNetwork();
   const { executeTx, isPending } = useExecuteContractTx();
   const { lang } = useI18n();
   const [isWaitingRequestId, setIsWaitingRequestId] = useState(false);
@@ -53,22 +39,9 @@ export function useProofRandom() {
   const isWrongProofRandomChain =
     isWalletConnected && !isProofRandomSupportedChain(walletChainId);
 
-  useEffect(() => {
-    if (isProofRandomSupportedChain(walletChainId)) {
-      try {
-        window.localStorage.setItem(LAST_CHAIN_STORAGE_KEY, String(walletChainId));
-      } catch {
-        return;
-      }
-    }
-  }, [walletChainId]);
-
   const activeChainId = useMemo<ProofRandomChainId>(
-    () =>
-      isProofRandomSupportedChain(walletChainId)
-        ? walletChainId
-        : (readSavedChainId() ?? resolveProofRandomChainId(walletChainId)),
-    [walletChainId],
+    () => resolveProofRandomChainId(selectedChain.id),
+    [selectedChain.id],
   );
 
   const contractAddress = useMemo<`0x${string}`>(
@@ -80,9 +53,9 @@ export function useProofRandom() {
 
   const switchToProofRandomChain = useCallback(
     async (targetChainId: ProofRandomChainId = PROOF_RANDOM_DEFAULT_CHAIN_ID) => {
-      await switchChain(getProofRandomChain(targetChainId));
+      await selectChain(targetChainId);
     },
-    [switchChain],
+    [selectChain],
   );
 
   const requestDraw = useCallback(
