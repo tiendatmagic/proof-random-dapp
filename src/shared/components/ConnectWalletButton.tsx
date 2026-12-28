@@ -6,7 +6,7 @@ import {
 } from "thirdweb/react";
 import { SUPPORTED_CHAINS } from "@/core/config/chains.config";
 import {
-  supportedWallets,
+  getSupportedWallets,
   thirdwebClient,
 } from "@/core/config/thirdweb.config";
 import { SUPPORTED_WALLET_TOKENS } from "@/core/config/tokens.config";
@@ -31,6 +31,10 @@ export function ConnectWalletButton({
   const { theme } = useTheme();
   const { lang, t } = useI18n();
   const { selectedChain: targetChain } = useNetwork();
+  const wallets = useMemo(
+    () => getSupportedWallets(targetChain.id),
+    [targetChain.id],
+  );
 
   const thirdwebTheme = useMemo(() => {
     const sharedColors = {
@@ -97,7 +101,7 @@ export function ConnectWalletButton({
   return (
     <ConnectButton
       client={thirdwebClient}
-      wallets={supportedWallets}
+      wallets={wallets}
       chain={targetChain}
       chains={SUPPORTED_CHAINS}
       supportedTokens={SUPPORTED_WALLET_TOKENS}

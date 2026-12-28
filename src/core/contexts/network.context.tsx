@@ -4,13 +4,16 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import type { Chain } from 'thirdweb/chains';
 import {
   useActiveAccount,
+  useActiveWallet,
   useActiveWalletChain,
+  useSetActiveWallet,
   useSwitchActiveWalletChain,
 } from 'thirdweb/react';
 import {
@@ -18,6 +21,12 @@ import {
   getConfiguredChain,
   isSupportedChain,
 } from '@/core/config/chains.config';
+import {
+  createInAppGoogleWallet,
+  isGasSponsoredChain,
+  isInAppWalletGasSponsored,
+  thirdwebClient,
+} from '@/core/config/thirdweb.config';
 
 const DEFAULT_STORAGE_KEY = 'proof_random_last_chain_id';
 
@@ -60,11 +69,23 @@ export function NetworkProvider({
   storageKey?: string;
 }) {
   const account = useActiveAccount();
+  const activeWallet = useActiveWallet();
   const walletChain = useActiveWalletChain();
+  const setActiveWallet = useSetActiveWallet();
   const switchActiveWalletChain = useSwitchActiveWalletChain();
+  const syncingKeyRef = useRef<string | null>(null);
 
   const [preferredChainId, setPreferredChainId] = useState<number>(
     () => readStoredChainId(storageKey) ?? DEFAULT_CHAIN.id,
+  );
+
+  const syncInAppWalletToChain = useCallback(
+    async (target: Chain) => {
+      const nextWallet = createInAppGoogleWallet(target.id);
+      await nextWallet.autoConnect({ client: thirdwebClient, chain: target });
+      await setActiveWallet(nextWallet);
+    },
+    [setActiveWallet],
   );
 
   useEffect(() => {
@@ -74,6 +95,31 @@ export function NetworkProvider({
       writeStoredChainId(storageKey, walletChainId);
     }
   }, [storageKey, walletChain?.id]);
+
+  useEffect(() => {
+    const walletChainId = walletChain?.id;
+    if (!activeWallet || activeWallet.id !== 'inApp' || !walletChainId || !isSupportedChain(walletChainId)) {
+      syncingKeyRef.current = null;
+      return;
+    }
+
+    const shouldSponsor = isGasSponsoredChain(walletChainId);
+    if (isInAppWalletGasSponsored(activeWallet) === shouldSponsor) {
+      syncingKeyRef.current = null;
+      return;
+    }
+
+    const target = getConfiguredChain(walletChainId);
+    if (!target) return;
+
+    const key = `${walletChainId}:${shouldSponsor ? 'sponsored' : 'eoa'}`;
+    if (syncingKeyRef.current === key) return;
+    syncingKeyRef.current = key;
+
+    void syncInAppWalletToChain(target).catch((err) => {
+      console.warn('[NetworkProvider] Failed to sync in-app wallet execution mode:', err);
+    });
+  }, [activeWallet, syncInAppWalletToChain, walletChain?.id]);
 
   const selectedChain = useMemo<Chain>(
     () =>
@@ -93,6 +139,15 @@ export function NetworkProvider({
       if (!target) return;
 
       if (isWalletConnected && walletChain) {
+        if (
+          activeWallet?.id === 'inApp' &&
+          isInAppWalletGasSponsored(activeWallet) !== isGasSponsoredChain(target.id)
+        ) {
+          await syncInAppWalletToChain(target);
+          setPreferredChainId(target.id);
+          writeStoredChainId(storageKey, target.id);
+          return;
+        }
         if (walletChain.id !== target.id) {
           await switchActiveWalletChain(target);
         }
@@ -104,7 +159,7 @@ export function NetworkProvider({
       setPreferredChainId(target.id);
       writeStoredChainId(storageKey, target.id);
     },
-    [isWalletConnected, storageKey, walletChain, switchActiveWalletChain],
+    [activeWallet, isWalletConnected, storageKey, syncInAppWalletToChain, walletChain, switchActiveWalletChain],
   );
 
   const value = useMemo<NetworkContextValue>(

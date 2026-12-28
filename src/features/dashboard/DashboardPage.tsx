@@ -699,8 +699,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         >
           <p className="text-xs leading-relaxed">
             {tr(
-              'Nếu ví chưa đủ ETH làm phí gas, bạn có thể nhận Faucet miễn phí tại ',
-              'If your wallet needs testnet ETH for gas, claim free tokens from ',
+              'Đăng nhập bằng Google trên Arbitrum Sepolia được tài trợ gas miễn phí tự động. Nếu dùng ví ngoài (như MetaMask) chưa đủ ETH làm phí gas, bạn có thể nhận Faucet miễn phí tại ',
+              'Signing in with Google on Arbitrum Sepolia automatically sponsors gas fees for free. If you use an external wallet (like MetaMask) and need testnet ETH for gas, claim free tokens from ',
             )}
             <a
               href="https://faucets.chain.link/"
