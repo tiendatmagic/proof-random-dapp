@@ -1,0 +1,372 @@
+{
+  "common": {
+    "close": "Close",
+    "save": "Save",
+    "copy": "Copy",
+    "copied": "Copied",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "search": "Search...",
+    "clear": "Clear",
+    "apply": "Apply",
+    "done": "Done",
+    "select": "Select an option",
+    "no_results": "No results found",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "previous": "Previous",
+    "next": "Next",
+    "breadcrumb": "Breadcrumb",
+    "menu": "Menu",
+    "refresh": "Refresh",
+    "download": "Download",
+    "remove": "Remove"
+  },
+  "qr": {
+    "empty": "No QR value",
+    "expired": "QR code expired"
+  },
+  "upload": {
+    "title": "Click or drag files here",
+    "subtitle": "Maximum {max} MB per file",
+    "browse": "Choose file",
+    "preview": "Preview file",
+    "max_files_error": "You can upload up to {max} files.",
+    "max_size_error": "{name} exceeds the {max} MB limit.",
+    "unsupported_type": "{name}: unsupported file format ({accept}).",
+    "total_size": "Total size",
+    "clear_all": "Clear all",
+    "retry": "Retry upload"
+  },
+  "chips": {
+    "placeholder": "Type and press Enter..."
+  },
+  "date": {
+    "select": "Select date",
+    "select_range": "Select date range",
+    "hour": "Time",
+    "hours_label": "Hours",
+    "minutes_label": "Minutes",
+    "start_time": "Start time",
+    "end_time": "End time",
+    "clear": "Clear date",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "last_7_days": "Last 7 days",
+    "last_30_days": "Last 30 days",
+    "wd_mon": "Mo",
+    "wd_tue": "Tu",
+    "wd_wed": "We",
+    "wd_thu": "Th",
+    "wd_fri": "Fr",
+    "wd_sat": "Sa",
+    "wd_sun": "Su"
+  },
+  "table": {
+    "empty_title": "No data available",
+    "empty_desc": "There are no records to display yet.",
+    "select_all": "Select all rows",
+    "select_row": "Select row"
+  },
+  "pagination": {
+    "showing": "Showing",
+    "of": "of",
+    "of_short": "of",
+    "records": "records",
+    "rows_per_page": "Rows per page",
+    "rows_selected": "selected",
+    "prev": "Previous page",
+    "next": "Next page"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "history": "Draw History",
+    "verify": "Verify Result",
+    "tagline": "Proof of Random",
+    "open_menu": "Open menu"
+  },
+  "language": {
+    "select": "Select language",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "theme": {
+    "light": "Light",
+    "auto": "System",
+    "dark": "Dark",
+    "to_light": "Switch to light mode",
+    "to_dark": "Switch to dark mode"
+  },
+  "wallet": {
+    "connect": "Connect Wallet",
+    "modal_title": "Connect to ProofRandom",
+    "popular_networks": "Popular networks",
+    "not_connected_title": "Wallet not connected",
+    "not_connected_desc": "Connect MetaMask, Trust Wallet, Binance Wallet, OKX Wallet, Coinbase Wallet, or Google to create on-chain draws.",
+    "copy_address": "Copy wallet address",
+    "view_on": "View on {explorer}",
+    "loading": "Loading...",
+    "google_wallet": "Google / In-App Wallet"
+  },
+  "env_warning": {
+    "title": "VITE_THIRDWEB_CLIENT_ID is not configured",
+    "description": "Open the .env file and paste your Client ID from the {link} to enable wallet connections.",
+    "dashboard_link": "thirdweb Dashboard"
+  },
+  "tx": {
+    "modal_title": "Transaction Submitted",
+    "modal_subtitle": "Broadcasted to the network. Waiting for on-chain confirmation.",
+    "status_pending": "Waiting for on-chain confirmation...",
+    "status_confirmed": "Confirmed on-chain",
+    "status_reverted": "Transaction reverted",
+    "tx_hash": "Transaction hash",
+    "recipient": "Recipient",
+    "amount": "Amount",
+    "network": "Network",
+    "copy_hash": "Copy Tx Hash",
+    "view_explorer": "View on {explorer}",
+    "close": "Close",
+    "toast_confirmed": "Transaction confirmed on the blockchain!",
+    "toast_confirm_timeout": "Could not confirm receipt yet. Please check the explorer.",
+    "step_approve": "Approve {symbol}",
+    "step_stake": "Stake {symbol}",
+    "step_buy": "Buy {symbol}",
+    "step_confirming": "Confirming...",
+    "toast_failed": "Transaction failed: {reason}",
+    "toast_signed": "Message signed successfully!",
+    "toast_submitted": "Transaction submitted — waiting for confirmation..."
+  },
+  "web3_errors": {
+    "wallet_not_connected": "Please connect your wallet first.",
+    "user_rejected": "Request was rejected in your wallet.",
+    "insufficient_funds": "Insufficient balance to cover amount and gas fee.",
+    "reverted": "Transaction reverted on the blockchain.",
+    "network_error": "Network or RPC error. Please try again.",
+    "chain_not_supported": "Your wallet does not support adding or switching to this network.",
+    "switch_network_failed": "Could not switch network. Please switch directly in your wallet.",
+    "sign_failed": "Failed to sign message.",
+    "tx_failed": "Transaction failed. Please try again."
+  },
+  "sidebar": {
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "theme_label": "Theme"
+  },
+  "code_block": {
+    "wrap": "Enable word wrap",
+    "unwrap": "Disable word wrap",
+    "wrap_short": "Wrap",
+    "show_full": "Show full code",
+    "collapse": "Collapse code"
+  },
+  "speed_dial": {
+    "quick_actions_aria": "Quick actions"
+  },
+  "route_error": {
+    "title": "Unable to load page",
+    "description": "The network connection was interrupted or the app was updated. Please retry or reload.",
+    "retry": "Retry",
+    "reload": "Reload page"
+  },
+  "popconfirm": {
+    "default_title": "Confirm this action?"
+  },
+  "rating": {
+    "aria_label": "Star rating",
+    "click_to_clear": "Click to clear rating"
+  },
+  "lightbox": {
+    "preview_title": "Image preview",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "rotate_left": "Rotate left 90°",
+    "rotate_right": "Rotate right 90°"
+  },
+  "tree": {
+    "search_placeholder": "Search tree...",
+    "expand_all": "Expand all",
+    "collapse_all": "Collapse all",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "proof_random": {
+    "wrong_chain": {
+      "title": "Current wallet network does not support ProofRandom",
+      "description": "Please switch your wallet to Arbitrum One or Arbitrum Sepolia to create on-chain draws.",
+      "switch_arbitrum": "Switch to Arbitrum One",
+      "switch_sepolia": "Switch to Arbitrum Sepolia"
+    },
+    "dashboard": {
+      "title": "Verifiably Fair Random Draws",
+      "subtitle": "Decentralized random drawing powered by Chainlink VRF v2.5 on Arbitrum.",
+      "placeholder": "The draw creation form and VRF statistics will be implemented in Stage 4."
+    },
+    "history": {
+      "title": "Draw History",
+      "subtitle": "Browse on-chain drawing sessions by event name, creator wallet, or draw mode.",
+      "placeholder": "History table, filters, and on-chain pagination will be implemented in Stage 4.",
+      "item_name": "draw sessions"
+    },
+    "detail": {
+      "title": "Draw Session Details",
+      "subtitle": "Request ID",
+      "placeholder": "Interactive 16-game showcase and cryptographic verification proof will be implemented in Stage 5."
+    },
+    "verify": {
+      "title": "Verify On-Chain Result",
+      "subtitle": "Enter a Request ID or Tx Hash to independently verify every keccak256 hash and modulo step.",
+      "placeholder": "The cryptographic verification tool will be implemented in Stage 4."
+    }
+  },
+  "landing": {
+    "nav": {
+      "home": "Home",
+      "the_draw": "Replay",
+      "how_it_works": "How it works",
+      "modes": "Use cases",
+      "faq": "FAQ",
+      "launch_app": "Launch App"
+    },
+    "hero": {
+      "eyebrow": "TRANSPARENT ON ARBITRUM · POWERED BY CHAINLINK VRF V2.5",
+      "h1_outline_1": "Don't trust",
+      "h1_solid_1": "servers.",
+      "h1_outline_2": "Verify",
+      "h1_solid_2": "yourself.",
+      "h1_outline_3": "Fairness",
+      "h1_accent": "on-chain.",
+      "subtitle": "ProofRandom is not a lottery, sells no tickets, and charges zero platform fees. It is a simple Web3 tool to create and verify fair random outcomes for giveaways, whitelists, team splits, and communities.",
+      "cta_primary": "Open the app",
+      "cta_secondary": "How it works",
+      "trust_vrf": "Chainlink VRF v2.5",
+      "trust_solidity": "Public on Arbitrum",
+      "trust_verify": "Zero fees · Not gambling",
+      "proof_header": "LATEST VERIFIED SESSION",
+      "proof_badge": "VERIFIED",
+      "proof_req_label": "REQUEST ID",
+      "proof_network_label": "NETWORK",
+      "proof_algo_label": "RANDOMNESS SOURCE",
+      "proof_algo_value": "Chainlink VRF v2.5",
+      "proof_seed_label": "VRF RANDOMNESS",
+      "proof_output_label": "VERIFIED RESULT",
+      "proof_footer_cta": "View session details",
+      "fallback_mode": "On-Chain Verified Session",
+      "fallback_result": "Snapshot #128 · Verified",
+      "stat_sessions": "Total sessions",
+      "stat_fulfilled": "Verified proofs",
+      "stat_link": "Oracle LINK balance",
+      "stat_live": "LIVE DATA FROM ARBITRUM",
+      "stat_view_history": "View history"
+    },
+    "guarantee": {
+      "eyebrow": "TRANSPARENCY GUARANTEE — ENFORCED BY SMART CONTRACT",
+      "title_prefix": "Zero",
+      "title_accent_1": "tampered",
+      "title_mid_1": "inputs.",
+      "title_prefix_2": "Zero",
+      "title_accent_2": "altered",
+      "title_mid_2": "results.",
+      "subtitle": "No ticket sales, no pooled funds, no gambling. The smart contract simply locks the public participant list and pulls fair randomness directly from Chainlink VRF.",
+      "impossible": "NOT POSSIBLE: EDITING INPUTS AFTER SUBMISSION · PREDICTING OUTCOMES · REROLLING FOR FAVORED WINNERS · DELETING ON-CHAIN HISTORY",
+      "cta": "Open result checker",
+      "stamp_top": "ENFORCED",
+      "stamp_bottom": "BY CODE"
+    },
+    "how_it_works": {
+      "title_solid": "Five steps.",
+      "title_muted": "Fully auditable.",
+      "steps": {
+        "s1_title": "Connect wallet",
+        "s1_desc": "Use MetaMask, Coinbase, OKX, WalletConnect, or instant Google sign-in via thirdweb v5.",
+        "s2_title": "Pick a mode",
+        "s2_desc": "24 ready-to-use modes for giveaways, whitelists, seating, event raffles, or fair team splits.",
+        "s3_title": "Lock inputs",
+        "s3_desc": "Paste or import CSV, auto-clean duplicates, and record the list publicly on Arbitrum.",
+        "s4_title": "Get VRF result",
+        "s4_desc": "Chainlink VRF v2.5 returns decentralized randomness nobody can predict or influence.",
+        "s5_title": "Verify anywhere",
+        "s5_desc": "Export JSON, share a link or QR code. Anyone with the Request ID can confirm a 100% match."
+      },
+      "footnote_prefix": "No Web3 wallet yet?",
+      "footnote_bold": "Sign in with Google",
+      "footnote_suffix": "— thirdweb creates a non-custodial wallet in seconds."
+    },
+    "draw": {
+      "title_solid": "Replay a real draw.",
+      "title_muted": "Finalized on Arbitrum.",
+      "subtitle": "Re-watch the latest draw right here. The outcome is read straight from the blockchain — the animation is only an illustration and can never change the finalized result.",
+      "unit_label": "REPLAY · VERIFIED ON-CHAIN SESSION",
+      "unit_badge": "ON-CHAIN",
+      "empty_title": "No sessions to replay yet",
+      "empty_desc": "Once a draw completes on this network, you can replay it here.",
+      "action_replay": "Replay",
+      "action_explorer": "View transaction",
+      "disclaimer": "Animation is illustrative only. Results always match on-chain data from Chainlink VRF v2.5.",
+      "latest_title": "LATEST VERIFIED ON-CHAIN SESSIONS",
+      "col_session": "Session",
+      "col_mode": "Mode",
+      "col_result": "Result",
+      "col_status": "Status",
+      "col_actions": "Actions",
+      "status_fulfilled": "Verified",
+      "status_pending": "Pending VRF",
+      "action_detail": "Detail",
+      "action_verify": "Verify",
+      "view_all": "View all session history"
+    },
+    "modes": {
+      "title_solid": "Built for fairness.",
+      "title_muted": "Not gambling.",
+      "subtitle": "Designed for real-world scenarios requiring provable fairness: community giveaways, task assignment, whitelist selection, event raffles, and team splits.",
+      "col_category": "CATEGORY",
+      "col_detail": "CORE VALUE",
+      "col_count": "METRIC",
+      "r1_title": "Deterministic On-Chain Algorithms",
+      "r1_desc": "Number range, single pick, unique multi-pick, fair team split, sequence shuffle, dice, even/odd, color, and random letter.",
+      "r1_metric": "09",
+      "r2_title": "Interactive Visual Presentations",
+      "r2_desc": "16 presentation views for livestreams, classrooms, and workshops — always matching the smart contract output 100%.",
+      "r2_metric": "16",
+      "r3_title": "Platform Fee / No Ticket Sales",
+      "r3_desc": "No tickets, no deposits, no custody of user funds. You interact directly with the Arbitrum network.",
+      "r3_metric": "0%"
+    },
+    "faq": {
+      "title_solid": "Frequently asked.",
+      "title_muted": "Straight answers.",
+      "q1": "How is Chainlink VRF different from regular random-picker websites?",
+      "a1": "Regular tools run on private servers or locally — organizers can retry until they get the outcome they want. Chainlink VRF v2.5 generates decentralized randomness verified directly on Arbitrum.",
+      "q2": "How much does it cost to create a draw?",
+      "a2": "Running on Arbitrum Layer 2 keeps gas fees minimal with zero platform fee. On Arbitrum Sepolia testnet, you can claim free faucet ETH to test the full flow.",
+      "q3": "Do I need to code to verify a draw result?",
+      "a3": "Not at all. Paste a Request ID or Transaction Hash into the Verify page to fetch on-chain data and double-check the outcome automatically.",
+      "q4": "Can an organizer edit the participant list after drawing?",
+      "a4": "No. Entries are locked publicly on-chain when the session is created and cannot be altered afterward.",
+      "q5": "Which networks does ProofRandom support?",
+      "a5": "ProofRandom officially supports Arbitrum One (Mainnet, Chain ID 42161) and Arbitrum Sepolia (Testnet, Chain ID 421614)."
+    },
+    "quick_verify": {
+      "title": "Verify a draw right now.",
+      "subtitle": "Paste a Request ID or Transaction Hash from any session to cross-check it directly against Chainlink VRF on-chain.",
+      "placeholder": "Enter Request ID or Tx Hash (0x...)",
+      "submit": "Verify now",
+      "secondary_cta": "Launch draw app",
+      "note": "RUNS IN YOUR BROWSER · ZERO PERSONAL DATA STORED"
+    },
+    "footer": {
+      "desc": "Decentralized random drawing powered by Chainlink VRF v2.5 on Arbitrum. Transparent, immutable, and publicly verifiable.",
+      "col_navigate": "NAVIGATE",
+      "col_verify": "VERIFY CONTRACTS",
+      "col_connect": "CONNECT",
+      "link_landing": "Home",
+      "link_dashboard": "Dashboard",
+      "link_history": "Draw History",
+      "link_verify": "Verify Result",
+      "link_arbiscan_one": "View on Arbiscan (Mainnet)",
+      "link_arbiscan_sepolia": "View on Arbiscan (Sepolia)",
+      "infra": "Infrastructure: Chainlink VRF v2.5 · Arbitrum · Solidity 0.8 · thirdweb v5 · Keccak-256",
+      "disclaimer": "ProofRandom is a decentralized randomness utility for community giveaways, classroom assignments, and transparent draws. Please comply with your local regulations."
+    }
+  }
+}

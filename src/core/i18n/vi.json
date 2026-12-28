@@ -1,0 +1,372 @@
+{
+  "common": {
+    "close": "Đóng",
+    "save": "Lưu",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "confirm": "Xác nhận",
+    "cancel": "Hủy",
+    "search": "Tìm kiếm...",
+    "clear": "Xóa",
+    "apply": "Áp dụng",
+    "done": "Xong",
+    "select": "Chọn giá trị",
+    "no_results": "Không có dữ liệu phù hợp",
+    "show_password": "Hiện mật khẩu",
+    "hide_password": "Ẩn mật khẩu",
+    "previous": "Trước",
+    "next": "Sau",
+    "breadcrumb": "Đường dẫn điều hướng",
+    "menu": "Menu",
+    "refresh": "Làm mới",
+    "download": "Tải xuống",
+    "remove": "Xóa"
+  },
+  "qr": {
+    "empty": "Chưa có dữ liệu QR",
+    "expired": "Mã QR đã hết hạn"
+  },
+  "upload": {
+    "title": "Nhấn hoặc kéo thả tệp vào đây",
+    "subtitle": "Tối đa {max} MB mỗi tệp",
+    "browse": "Chọn tệp",
+    "preview": "Xem trước tệp",
+    "max_files_error": "Chỉ được tải lên tối đa {max} tệp.",
+    "max_size_error": "{name} vượt quá giới hạn {max} MB.",
+    "unsupported_type": "{name}: định dạng tệp không được hỗ trợ ({accept}).",
+    "total_size": "Tổng dung lượng",
+    "clear_all": "Xóa tất cả",
+    "retry": "Thử tải lại"
+  },
+  "chips": {
+    "placeholder": "Nhập rồi nhấn Enter..."
+  },
+  "date": {
+    "select": "Chọn ngày",
+    "select_range": "Chọn khoảng thời gian",
+    "hour": "Giờ",
+    "hours_label": "Giờ",
+    "minutes_label": "Phút",
+    "start_time": "Giờ bắt đầu",
+    "end_time": "Giờ kết thúc",
+    "clear": "Xóa ngày",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "last_7_days": "7 ngày qua",
+    "last_30_days": "30 ngày qua",
+    "wd_mon": "T2",
+    "wd_tue": "T3",
+    "wd_wed": "T4",
+    "wd_thu": "T5",
+    "wd_fri": "T6",
+    "wd_sat": "T7",
+    "wd_sun": "CN"
+  },
+  "table": {
+    "empty_title": "Chưa có dữ liệu",
+    "empty_desc": "Hiện chưa có bản ghi nào để hiển thị.",
+    "select_all": "Chọn tất cả dòng",
+    "select_row": "Chọn dòng"
+  },
+  "pagination": {
+    "showing": "Hiển thị",
+    "of": "trên",
+    "of_short": "/",
+    "records": "bản ghi",
+    "rows_per_page": "Số dòng/trang",
+    "rows_selected": "đã chọn",
+    "prev": "Trang trước",
+    "next": "Trang sau"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "dashboard": "Bảng điều khiển",
+    "history": "Lịch sử quay",
+    "verify": "Xác minh kết quả",
+    "tagline": "Proof of Random",
+    "open_menu": "Mở menu"
+  },
+  "language": {
+    "select": "Chọn ngôn ngữ",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "theme": {
+    "light": "Sáng",
+    "auto": "Hệ thống",
+    "dark": "Tối",
+    "to_light": "Chuyển sang giao diện sáng",
+    "to_dark": "Chuyển sang giao diện tối"
+  },
+  "wallet": {
+    "connect": "Kết nối ví",
+    "modal_title": "Kết nối ví với ProofRandom",
+    "popular_networks": "Chọn mạng phổ biến",
+    "not_connected_title": "Chưa kết nối ví",
+    "not_connected_desc": "Kết nối MetaMask, Trust Wallet, Binance Wallet, OKX Wallet, Coinbase Wallet hoặc Google để tạo phiên bốc thăm on-chain.",
+    "copy_address": "Sao chép địa chỉ ví",
+    "view_on": "Xem trên {explorer}",
+    "loading": "Đang tải...",
+    "google_wallet": "Google / In-App Wallet"
+  },
+  "env_warning": {
+    "title": "Chưa cấu hình VITE_THIRDWEB_CLIENT_ID",
+    "description": "Mở file .env và điền Client ID lấy từ {link} để kích hoạt kết nối ví.",
+    "dashboard_link": "thirdweb Dashboard"
+  },
+  "tx": {
+    "modal_title": "Đã gửi giao dịch",
+    "modal_subtitle": "Giao dịch đã được gửi lên mạng. Đang chờ xác nhận on-chain.",
+    "status_pending": "Đang chờ xác nhận on-chain...",
+    "status_confirmed": "Đã xác nhận thành công",
+    "status_reverted": "Giao dịch bị revert",
+    "tx_hash": "Mã giao dịch",
+    "recipient": "Người nhận",
+    "amount": "Số lượng",
+    "network": "Mạng lưới",
+    "copy_hash": "Sao chép Tx Hash",
+    "view_explorer": "Xem trên {explorer}",
+    "close": "Đóng",
+    "toast_confirmed": "Giao dịch đã được xác nhận trên blockchain!",
+    "toast_confirm_timeout": "Chưa thể kiểm tra trạng thái xác nhận lúc này. Vui lòng xem trên explorer.",
+    "step_approve": "Duyệt {symbol}",
+    "step_stake": "Stake {symbol}",
+    "step_buy": "Mua {symbol}",
+    "step_confirming": "Đang chờ xác nhận...",
+    "toast_failed": "Giao dịch thất bại: {reason}",
+    "toast_signed": "Đã ký tin nhắn thành công!",
+    "toast_submitted": "Đã gửi giao dịch — đang chờ xác nhận..."
+  },
+  "web3_errors": {
+    "wallet_not_connected": "Vui lòng kết nối ví trước khi thực hiện.",
+    "user_rejected": "Bạn đã từ chối yêu cầu trong ví.",
+    "insufficient_funds": "Số dư không đủ để trả số tiền và phí gas.",
+    "reverted": "Giao dịch đã bị revert trên blockchain.",
+    "network_error": "Lỗi kết nối mạng hoặc RPC. Vui lòng thử lại.",
+    "chain_not_supported": "Ví của bạn không hỗ trợ tự động thêm hoặc chuyển sang mạng này.",
+    "switch_network_failed": "Không thể chuyển mạng. Vui lòng thử chuyển trực tiếp trong ví.",
+    "sign_failed": "Không thể ký tin nhắn.",
+    "tx_failed": "Giao dịch thất bại. Vui lòng thử lại."
+  },
+  "sidebar": {
+    "expand": "Mở rộng thanh bên",
+    "collapse": "Thu gọn thanh bên",
+    "theme_label": "Giao diện"
+  },
+  "code_block": {
+    "wrap": "Bật xuống dòng tự động",
+    "unwrap": "Tắt xuống dòng tự động",
+    "wrap_short": "Xuống dòng",
+    "show_full": "Xem toàn bộ mã",
+    "collapse": "Thu gọn mã"
+  },
+  "speed_dial": {
+    "quick_actions_aria": "Thao tác nhanh"
+  },
+  "route_error": {
+    "title": "Không thể tải trang",
+    "description": "Kết nối mạng bị gián đoạn hoặc ứng dụng vừa được cập nhật. Hãy thử tải lại trang.",
+    "retry": "Thử lại",
+    "reload": "Tải lại trang"
+  },
+  "popconfirm": {
+    "default_title": "Xác nhận thao tác này?"
+  },
+  "rating": {
+    "aria_label": "Đánh giá sao",
+    "click_to_clear": "Nhấn để bỏ đánh giá"
+  },
+  "lightbox": {
+    "preview_title": "Xem ảnh",
+    "zoom_in": "Phóng to",
+    "zoom_out": "Thu nhỏ",
+    "rotate_left": "Xoay trái 90°",
+    "rotate_right": "Xoay phải 90°"
+  },
+  "tree": {
+    "search_placeholder": "Tìm trong cây...",
+    "expand_all": "Mở hết",
+    "collapse_all": "Thu hết",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn"
+  },
+  "proof_random": {
+    "wrong_chain": {
+      "title": "Mạng ví hiện tại chưa hỗ trợ ProofRandom",
+      "description": "Vui lòng chuyển ví sang Arbitrum One hoặc Arbitrum Sepolia để tạo phiên bốc thăm on-chain.",
+      "switch_arbitrum": "Chuyển sang Arbitrum One",
+      "switch_sepolia": "Chuyển sang Arbitrum Sepolia"
+    },
+    "dashboard": {
+      "title": "Bốc thăm ngẫu nhiên minh bạch",
+      "subtitle": "Hệ thống quay số & chọn ngẫu nhiên phi tập trung bảo chứng bởi Chainlink VRF v2.5 trên Arbitrum.",
+      "placeholder": "Giao diện tạo phiên bốc thăm và thống kê VRF sẽ được hoàn thiện ở Giai đoạn 4."
+    },
+    "history": {
+      "title": "Lịch sử phiên quay",
+      "subtitle": "Tra cứu toàn bộ các phiên bốc thăm on-chain theo tên sự kiện, ví tạo hoặc chế độ quay.",
+      "placeholder": "Danh sách lịch sử, bộ lọc và phân trang on-chain sẽ được hoàn thiện ở Giai đoạn 4.",
+      "item_name": "phiên bốc thăm"
+    },
+    "detail": {
+      "title": "Chi tiết phiên bốc thăm",
+      "subtitle": "Mã phiên Request ID",
+      "placeholder": "Trình diễn kết quả với 16 trò chơi tương tác và bằng chứng thuật toán sẽ được hoàn thiện ở Giai đoạn 5."
+    },
+    "verify": {
+      "title": "Xác minh kết quả on-chain",
+      "subtitle": "Nhập Request ID hoặc Tx Hash để đối chiếu độc lập từng bước băm keccak256 và phép chia modulo.",
+      "placeholder": "Công cụ xác minh minh bạch bằng chứng mật mã sẽ được hoàn thiện ở Giai đoạn 4."
+    }
+  },
+  "landing": {
+    "nav": {
+      "home": "Trang chủ",
+      "the_draw": "Phát lại",
+      "how_it_works": "Cách hoạt động",
+      "modes": "Ứng dụng",
+      "faq": "Hỏi đáp",
+      "launch_app": "Mở ứng dụng"
+    },
+    "hero": {
+      "eyebrow": "MINH BẠCH TRÊN ARBITRUM · BẢO CHỨNG BỞI CHAINLINK VRF V2.5",
+      "h1_outline_1": "Không tin",
+      "h1_solid_1": "máy chủ.",
+      "h1_outline_2": "Tự mình",
+      "h1_solid_2": "kiểm chứng.",
+      "h1_outline_3": "Minh bạch",
+      "h1_accent": "on-chain.",
+      "subtitle": "ProofRandom không phải xổ số, không bán vé và không thu phí nền tảng. Đây là công cụ Web3 giúp bạn tạo và kiểm chứng kết quả ngẫu nhiên công bằng cho giveaway, whitelist, chia nhóm và cộng đồng.",
+      "cta_primary": "Mở ứng dụng ngay",
+      "cta_secondary": "Xem cách hoạt động",
+      "trust_vrf": "Chainlink VRF v2.5",
+      "trust_solidity": "Công khai trên Arbitrum",
+      "trust_verify": "Không thu tiền · Không cờ bạc",
+      "proof_header": "PHIÊN XÁC THỰC MỚI NHẤT",
+      "proof_badge": "ĐÃ XÁC THỰC",
+      "proof_req_label": "MÃ PHIÊN (REQUEST ID)",
+      "proof_network_label": "MẠNG LƯỚI",
+      "proof_algo_label": "NGUỒN NGẪU NHIÊN",
+      "proof_algo_value": "Chainlink VRF v2.5",
+      "proof_seed_label": "MÃ NGẪU NHIÊN VRF",
+      "proof_output_label": "KẾT QUẢ ĐÃ CHỐT",
+      "proof_footer_cta": "Xem chi tiết phiên",
+      "fallback_mode": "Phiên xác thực on-chain",
+      "fallback_result": "Ảnh chụp #128 · Đã xác thực",
+      "stat_sessions": "Tổng số phiên",
+      "stat_fulfilled": "Phiên đã xác thực",
+      "stat_link": "Số dư LINK Oracle",
+      "stat_live": "DỮ LIỆU TRỰC TIẾP TRÊN ARBITRUM",
+      "stat_view_history": "Xem lịch sử"
+    },
+    "guarantee": {
+      "eyebrow": "CAM KẾT MINH BẠCH — KHÓA BẰNG SMART CONTRACT",
+      "title_prefix": "Không",
+      "title_accent_1": "can thiệp",
+      "title_mid_1": "đầu vào.",
+      "title_prefix_2": "Không",
+      "title_accent_2": "chỉnh sửa",
+      "title_mid_2": "kết quả.",
+      "subtitle": "Không thu tiền, không giữ quỹ, không phải game may rủi. Smart contract chỉ ghi nhận danh sách công khai và lấy kết quả ngẫu nhiên trực tiếp từ Chainlink VRF.",
+      "impossible": "KHÔNG THỂ LÀM: ĐỔI DANH SÁCH SAU KHI GỬI · ĐOÁN TRƯỚC KẾT QUẢ · QUAY LẠI ĐỂ CHỌN NGƯỜI QUEN · XÓA LỊCH SỬ TRÊN CHUỖI",
+      "cta": "Mở công cụ kiểm tra kết quả",
+      "stamp_top": "ENFORCED",
+      "stamp_bottom": "BY CODE"
+    },
+    "how_it_works": {
+      "title_solid": "Năm bước.",
+      "title_muted": "Toàn bộ công khai.",
+      "steps": {
+        "s1_title": "Kết nối ví",
+        "s1_desc": "Hỗ trợ MetaMask, Coinbase, OKX, WalletConnect hoặc đăng nhập Google nhanh qua thirdweb v5.",
+        "s2_title": "Chọn chế độ",
+        "s2_desc": "24 chế độ sẵn dùng cho giveaway, whitelist, xếp chỗ, bốc thăm sự kiện hoặc chia nhóm công bằng.",
+        "s3_title": "Khóa danh sách",
+        "s3_desc": "Nhập hoặc Import CSV, tự động làm sạch và ghi nhận danh sách công khai trên blockchain Arbitrum.",
+        "s4_title": "Nhận kết quả VRF",
+        "s4_desc": "Chainlink VRF v2.5 trả về số ngẫu nhiên phi tập trung mà không ai có thể đoán trước hay tác động.",
+        "s5_title": "Tự kiểm chứng",
+        "s5_desc": "Xuất JSON, chia sẻ liên kết hoặc mã QR. Bất kỳ ai có Request ID đều kiểm tra lại khớp 100%."
+      },
+      "footnote_prefix": "Chưa có ví Web3?",
+      "footnote_bold": "Đăng nhập bằng Google",
+      "footnote_suffix": "— thirdweb khởi tạo ví non-custodial chỉ trong vài giây."
+    },
+    "draw": {
+      "title_solid": "Phát lại phiên thật.",
+      "title_muted": "Kết quả đã chốt trên Arbitrum.",
+      "subtitle": "Xem lại hiệu ứng của phiên bốc thăm mới nhất ngay tại đây. Kết quả được lấy trực tiếp từ blockchain — hoạt ảnh chỉ để minh họa, không thể thay đổi con số đã chốt.",
+      "unit_label": "REPLAY · PHIÊN ĐÃ XÁC THỰC ON-CHAIN",
+      "unit_badge": "ON-CHAIN",
+      "empty_title": "Chưa có phiên nào để phát lại",
+      "empty_desc": "Khi có phiên bốc thăm hoàn tất trên mạng này, bạn sẽ xem lại được tại đây.",
+      "action_replay": "Phát lại",
+      "action_explorer": "Xem giao dịch",
+      "disclaimer": "Hoạt ảnh chỉ mang tính minh họa. Kết quả luôn khớp với dữ liệu on-chain từ Chainlink VRF v2.5.",
+      "latest_title": "CÁC PHIÊN XÁC THỰC MỚI NHẤT ON-CHAIN",
+      "col_session": "Phiên",
+      "col_mode": "Chế độ",
+      "col_result": "Kết quả",
+      "col_status": "Trạng thái",
+      "col_actions": "Thao tác",
+      "status_fulfilled": "Đã xác thực",
+      "status_pending": "Chờ VRF",
+      "action_detail": "Chi tiết",
+      "action_verify": "Xác minh",
+      "view_all": "Xem toàn bộ lịch sử phiên"
+    },
+    "modes": {
+      "title_solid": "Tập trung vào minh bạch.",
+      "title_muted": "Không phải cờ bạc.",
+      "subtitle": "ProofRandom phục vụ các bài toán cần sự công bằng có thể chứng minh: phát thưởng cộng đồng, phân công nhiệm vụ, chọn whitelist, bốc thăm sự kiện và chia đội.",
+      "col_category": "HẠNG MỤC",
+      "col_detail": "GIÁ TRỊ CỐT LÕI",
+      "col_count": "CHỈ SỐ",
+      "r1_title": "Thuật toán xác định On-Chain",
+      "r1_desc": "Khoảng số min–max, chọn 1 người, chọn nhiều người không trùng, chia đội ngẫu nhiên, thứ tự, xúc xắc, chẵn/lẻ, màu và chữ cái.",
+      "r1_metric": "09",
+      "r2_title": "Giao diện trình diễn trực quan",
+      "r2_desc": "16 chế độ hiển thị sinh động cho livestream, lớp học và hội thảo — kết quả luôn khớp 100% với đầu ra smart contract.",
+      "r2_metric": "16",
+      "r3_title": "Phí nền tảng / Không thu tiền",
+      "r3_desc": "Không bán vé, không nạp tiền, không giữ tài sản người dùng. Bạn chỉ tương tác trực tiếp với mạng Arbitrum.",
+      "r3_metric": "0%"
+    },
+    "faq": {
+      "title_solid": "Câu hỏi thường gặp.",
+      "title_muted": "Trả lời thẳng thắn.",
+      "q1": "Chainlink VRF khác gì so với web quay số thông thường?",
+      "a1": "Web quay số thông thường chạy trên máy chủ riêng hoặc trình duyệt — người tổ chức có thể quay lại nhiều lần cho đến khi ra kết quả mong muốn. Chainlink VRF v2.5 tạo số ngẫu nhiên phi tập trung được xác nhận trực tiếp trên mạng Arbitrum.",
+      "q2": "Tạo một phiên bốc thăm tốn bao nhiêu phí?",
+      "a2": "Nhờ chạy trên Arbitrum Layer 2, phí gas thực tế rất thấp và không có phí nền tảng. Trên mạng thử nghiệm Arbitrum Sepolia bạn có thể nhận ETH miễn phí từ Faucet để trải nghiệm đầy đủ.",
+      "q3": "Tôi có cần biết lập trình để tự kiểm tra kết quả không?",
+      "a3": "Không cần. Chỉ cần mở trang Xác minh, dán Request ID hoặc Transaction Hash, hệ thống sẽ tự tải dữ liệu từ blockchain và đối chiếu trực tiếp cho bạn.",
+      "q4": "Người tổ chức có thể lén thêm hoặc xóa người chơi sau khi quay không?",
+      "a4": "Không thể. Danh sách người tham gia được ghi cố định trên blockchain ngay khi tạo phiên và không thể chỉnh sửa sau đó.",
+      "q5": "ProofRandom hiện hỗ trợ những mạng nào?",
+      "a5": "ProofRandom hỗ trợ chính thức hai mạng: Arbitrum One (Mainnet, Chain ID 42161) và Arbitrum Sepolia (Testnet, Chain ID 421614)."
+    },
+    "quick_verify": {
+      "title": "Tự kiểm chứng ngay bây giờ.",
+      "subtitle": "Dán Request ID hoặc Transaction Hash từ bất kỳ phiên bốc thăm nào để đối chiếu trực tiếp với Chainlink VRF on-chain.",
+      "placeholder": "Nhập Request ID hoặc Tx Hash (0x...)",
+      "submit": "Xác minh ngay",
+      "secondary_cta": "Mở ứng dụng tạo phiên",
+      "note": "CHẠY TRỰC TIẾP TRÊN TRÌNH DUYỆT · KHÔNG LƯU DỮ LIỆU CÁ NHÂN"
+    },
+    "footer": {
+      "desc": "Nền tảng quay số và chọn ngẫu nhiên phi tập trung bảo chứng bởi Chainlink VRF v2.5 trên Arbitrum. Minh bạch, bất biến, xác minh công khai.",
+      "col_navigate": "ĐIỀU HƯỚNG",
+      "col_verify": "XÁC MINH CONTRACT",
+      "col_connect": "LIÊN KẾT",
+      "link_landing": "Trang chủ",
+      "link_dashboard": "Bảng điều khiển",
+      "link_history": "Lịch sử quay",
+      "link_verify": "Xác minh kết quả",
+      "link_arbiscan_one": "Xem trên Arbiscan (Mainnet)",
+      "link_arbiscan_sepolia": "Xem trên Arbiscan (Sepolia)",
+      "infra": "Hạ tầng: Chainlink VRF v2.5 · Arbitrum · Solidity 0.8 · thirdweb v5 · Keccak-256",
+      "disclaimer": "ProofRandom là công cụ tạo số ngẫu nhiên phi tập trung phục vụ mục đích giải trí, minigame, phân nhóm và quản trị minh bạch. Vui lòng tuân thủ quy định pháp luật tại địa phương."
+    }
+  }
+}
