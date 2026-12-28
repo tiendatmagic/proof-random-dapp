@@ -72,10 +72,15 @@ export function App() {
   useEffect(() => {
     function handlePopState() {
       setLocation(readLocation());
+      setMobileMenuOpen(false);
     }
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     function handleChordKeydown(event: KeyboardEvent) {

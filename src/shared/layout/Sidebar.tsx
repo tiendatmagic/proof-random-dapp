@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, History, LayoutGrid, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { APP_CONFIG } from '@/core/config/app.config';
@@ -56,13 +56,21 @@ export function Sidebar({
       return false;
     }
   });
-  const [drawerMounted, setDrawerMounted] = useState(false);
+  const [drawerMounted, setDrawerMounted] = useState(mobileOpen);
   const [drawerClosing, setDrawerClosing] = useState(false);
+  const mountedRef = useRef(mobileOpen);
   const closeTimerRef = useRef<number | null>(null);
   const onMobileCloseRef = useRef(onMobileClose);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const mobileDialogRef = useRef<HTMLDivElement>(null);
   onMobileCloseRef.current = onMobileClose;
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
 
   function toggleCollapsed() {
     setCollapsed((prev) => {
@@ -78,36 +86,29 @@ export function Sidebar({
 
   useEffect(() => {
     if (mobileOpen) {
-      if (closeTimerRef.current !== null) {
-        window.clearTimeout(closeTimerRef.current);
-        closeTimerRef.current = null;
-      }
+      clearCloseTimer();
+      mountedRef.current = true;
       setDrawerClosing(false);
       setDrawerMounted(true);
-    } else if (drawerMounted && !drawerClosing) {
+    } else if (mountedRef.current) {
+      clearCloseTimer();
       setDrawerClosing(true);
       closeTimerRef.current = window.setTimeout(() => {
+        mountedRef.current = false;
         setDrawerMounted(false);
         setDrawerClosing(false);
         closeTimerRef.current = null;
       }, DRAWER_CLOSE_MS);
     }
-  }, [mobileOpen, drawerMounted, drawerClosing]);
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current !== null) {
-        window.clearTimeout(closeTimerRef.current);
-      }
-    };
-  }, []);
+    return clearCloseTimer;
+  }, [clearCloseTimer, mobileOpen]);
 
   useEffect(() => {
     if (!drawerMounted) return;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const releaseScroll = lockBodyScroll();
     const firstFocusable = mobileDialogRef.current?.querySelector('a, button') as HTMLElement | null;
-    firstFocusable?.focus();
+    firstFocusable?.focus({ preventScroll: true });
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape' && !e.defaultPrevented) {
@@ -125,7 +126,7 @@ export function Sidebar({
       releaseScroll();
       document.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
-      previousFocusRef.current?.focus();
+      previousFocusRef.current?.focus({ preventScroll: true });
     };
   }, [drawerMounted]);
 
@@ -286,7 +287,7 @@ export function Sidebar({
           >
             <div
               aria-hidden="true"
-              className={`drawer-backdrop absolute inset-0 bg-black/50 ${
+              className={`drawer-backdrop absolute inset-0 touch-manipulation bg-black/50 ${
                 drawerClosing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
               }`}
               onClick={drawerClosing ? undefined : onMobileClose}
