@@ -275,8 +275,8 @@ export function VerifyPage({ search, onNavigate }: VerifyPageProps) {
       {
         id: 'result',
         label: tr('Kết quả thô (Raw)', 'Raw result'),
-        onChain: <span className="font-mono text-xs">{sessionDetails.result || '—'}</span>,
-        clientSide: <span className="font-mono text-xs">{clientResult?.result || '—'}</span>,
+        onChain: <span className="block max-w-[240px] break-all font-mono text-xs">{sessionDetails.result || '—'}</span>,
+        clientSide: <span className="block max-w-[240px] break-all font-mono text-xs">{clientResult?.result || '—'}</span>,
         status: sessionDetails.fulfilled ? (
           isVerifiedSuccess ? (
             <Badge variant="success">
@@ -471,7 +471,7 @@ export function VerifyPage({ search, onNavigate }: VerifyPageProps) {
                   ))}
                 </div>
               ) : (
-                <p className="select-all text-2xl font-black text-primary">
+                <p className="select-all break-words text-xl font-black text-primary sm:text-2xl">
                   {sessionDetails.skin === 'Bingo'
                     ? formattedBingo
                     : clientResult.winners?.join(', ') || sessionDetails.result}

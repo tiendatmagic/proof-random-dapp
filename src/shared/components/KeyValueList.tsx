@@ -21,8 +21,8 @@ export function KeyValueList({ items, className = '' }: KeyValueListProps) {
           key={item.key ?? idx}
           className="flex flex-wrap items-center justify-between gap-2 py-2.5"
         >
-          <dt className="font-medium text-slate-500 dark:text-slate-400">{item.label}</dt>
-          <dd className="font-bold tabular-nums text-slate-900 dark:text-white">{item.value}</dd>
+          <dt className="min-w-0 font-medium text-slate-500 dark:text-slate-400">{item.label}</dt>
+          <dd className="min-w-0 break-words font-bold tabular-nums text-slate-900 dark:text-white">{item.value}</dd>
         </div>
       ))}
     </dl>

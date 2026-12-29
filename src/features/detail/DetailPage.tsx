@@ -478,30 +478,30 @@ export function DetailPage({ requestId, search, onNavigate }: DetailPageProps) {
               {tr('Thông tin xác thực trên blockchain', 'On-chain verification details')}
             </h3>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
                 <span className="font-bold text-slate-400">Request ID</span>
-                <div className="flex items-center gap-1.5 font-mono font-bold text-primary">
-                  <span>{shortHash(sessionDetails.requestId, 10, 6)}</span>
+                <div className="flex min-w-0 items-center gap-1.5 font-mono font-bold text-primary">
+                  <span className="break-all">{shortHash(sessionDetails.requestId, 10, 6)}</span>
                   <CopyToClipboard text={sessionDetails.requestId} size="sm" />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
                 <span className="font-bold text-slate-400">{tr('Người tạo (Creator)', 'Creator')}</span>
                 {sessionDetails.creator ? (
-                  <div className="flex items-center gap-1.5 font-mono">
+                  <div className="flex min-w-0 items-center gap-1.5 font-mono">
                     {creatorUrl ? (
                       <a
                         href={creatorUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-primary hover:underline"
+                        className="inline-flex min-w-0 items-center gap-1 text-primary hover:underline"
                       >
-                        {shortAddress(sessionDetails.creator)}
-                        <ExternalLink className="h-3 w-3" />
+                        <span className="break-all">{shortAddress(sessionDetails.creator)}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" />
                       </a>
                     ) : (
-                      <span>{shortAddress(sessionDetails.creator)}</span>
+                      <span className="break-all">{shortAddress(sessionDetails.creator)}</span>
                     )}
                     <CopyToClipboard text={sessionDetails.creator} size="sm" />
                   </div>
@@ -510,28 +510,29 @@ export function DetailPage({ requestId, search, onNavigate }: DetailPageProps) {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
                 <span className="font-bold text-slate-400">Tx Hash / Block</span>
                 {txUrl ? (
                   <a
                     href={txUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-primary hover:underline"
+                    className="inline-flex min-w-0 flex-wrap items-center gap-1 font-mono text-primary hover:underline"
                   >
-                    {shortHash(sessionDetails.txHash, 10, 6)} (#{sessionDetails.blockNumber})
-                    <ExternalLink className="h-3 w-3" />
+                    <span className="break-all">{shortHash(sessionDetails.txHash, 10, 6)}</span>
+                    <span className="tabular-nums">(#{sessionDetails.blockNumber})</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
                   </a>
                 ) : (
                   <span className="text-slate-400">—</span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-100 pb-2.5 dark:border-slate-800/60">
                 <span className="font-bold text-slate-400">
                   {tr('Thời gian hoàn tất', 'Completed at')}
                 </span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-300">
                   {sessionDetails.timestamp
                     ? new Date(sessionDetails.timestamp * 1000).toLocaleString(
                         isEn ? 'en-US' : 'vi-VN',
@@ -540,11 +541,11 @@ export function DetailPage({ requestId, search, onNavigate }: DetailPageProps) {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                 <span className="font-bold text-slate-400">Random Word (VRF)</span>
                 {sessionDetails.randomWord && sessionDetails.randomWord !== '0' ? (
-                  <div className="flex items-center gap-1.5 font-mono">
-                    <span className="text-slate-700 dark:text-slate-300">
+                  <div className="flex min-w-0 items-center gap-1.5 font-mono">
+                    <span className="break-all text-slate-700 dark:text-slate-300">
                       {shortHash(sessionDetails.randomWord, 10, 6)}
                     </span>
                     <CopyToClipboard text={sessionDetails.randomWord} size="sm" />

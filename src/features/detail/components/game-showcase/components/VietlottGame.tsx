@@ -272,15 +272,15 @@ export function VietlottGame({
           </div>
         </div>
       ) : (
-        <div className="w-full rounded-2xl border border-slate-200/50 bg-slate-50/50 p-4 dark:border-slate-800/30 dark:bg-slate-950/20">
-          <div className="mx-auto grid max-w-sm grid-cols-10 gap-1.5">
+        <div className="w-full rounded-2xl border border-slate-200/50 bg-slate-50/50 p-2.5 sm:p-4 dark:border-slate-800/30 dark:bg-slate-950/20">
+          <div className="mx-auto grid max-w-sm grid-cols-10 gap-1 sm:gap-1.5">
             {KENO_GRID.map((cell) => {
               const hit = revealedNumbers.includes(cell);
               const spinning = isDrawing && spinningNumber === cell;
               return (
                 <div
                   key={cell}
-                  className={`flex aspect-square items-center justify-center rounded-md border text-[10px] font-bold tabular-nums transition-[background-color,transform,scale,box-shadow] duration-200 ${
+                  className={`flex aspect-square items-center justify-center rounded-md border text-[9px] font-bold tabular-nums transition-[background-color,transform,scale,box-shadow] duration-200 sm:text-[10px] ${
                     hit
                       ? 'scale-105 border-emerald-400 bg-emerald-500 text-white shadow-md'
                       : 'border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-800/40 dark:bg-slate-900/60 dark:text-slate-600'

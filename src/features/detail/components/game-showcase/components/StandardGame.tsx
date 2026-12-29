@@ -131,7 +131,7 @@ export function StandardGame({ skinType, sessionDetails, clientResult }: GameCom
           <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
             {tr('Con số may mắn trúng giải', 'Winning random number')}
           </p>
-          <div className="select-all bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-secondary)] bg-clip-text font-mono text-7xl font-black text-transparent drop-shadow-[0_10px_25px_rgba(13,148,136,0.25)]">
+          <div className="select-all break-words bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-secondary)] bg-clip-text font-mono text-5xl font-black text-transparent drop-shadow-[0_10px_25px_rgba(13,148,136,0.25)] sm:text-7xl">
             {clientResult.result}
           </div>
           <div className="text-xs font-bold text-slate-400">
@@ -422,7 +422,7 @@ export function StandardGame({ skinType, sessionDetails, clientResult }: GameCom
           </p>
 
           {skinType !== 'RandomLetter' ? (
-            <div className="select-all bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-secondary)] bg-clip-text font-mono text-7xl font-black text-transparent">
+            <div className="select-all break-words bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-secondary)] bg-clip-text font-mono text-5xl font-black text-transparent sm:text-7xl">
               {clientResult.result}
             </div>
           ) : (

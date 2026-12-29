@@ -187,7 +187,7 @@ export function BingoGame({ sessionDetails }: GameComponentProps) {
             <span className="text-[10px] font-bold uppercase tracking-widest text-amber-500">
               {tr('Danh sách bóng số trúng thưởng', 'Drawn Bingo balls')}
             </span>
-            <div className="grid max-h-[160px] w-full grid-cols-5 gap-2 overflow-y-auto pr-1 sm:grid-cols-6 md:grid-cols-5 lg:grid-cols-6">
+            <div className="grid max-h-[160px] w-full grid-cols-4 justify-items-center gap-2 overflow-y-auto pr-1 min-[380px]:grid-cols-5 sm:grid-cols-6 md:grid-cols-5 lg:grid-cols-6">
               {bingoNumbers.map((num, idx) => (
                 <div
                   key={`${num}-${idx}`}

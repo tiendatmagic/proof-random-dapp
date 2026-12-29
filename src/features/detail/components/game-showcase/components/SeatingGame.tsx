@@ -81,25 +81,30 @@ export function SeatingGame({ skinType, sessionDetails, clientResult }: GameComp
           </div>
         </div>
 
-        <div
-          className="grid w-full gap-3"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-        >
-          {seats.map((name, idx) => (
-            <div
-              key={`${name}-${idx}`}
-              className={`flex aspect-[4/3] flex-col justify-between rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm transition-[opacity,transform] duration-300 dark:border-slate-800 dark:bg-slate-900 ${
-                isRunning ? 'animate-pulse' : ''
-              } ${!done && !isRunning ? 'select-none opacity-40' : ''}`}
-            >
-              <span className="text-[9px] font-bold text-slate-400">
-                {tr('Bàn', 'Seat')} {idx + 1}
-              </span>
-              <span className="my-auto w-full truncate text-center text-xs font-extrabold text-slate-800 dark:text-white">
-                {name}
-              </span>
-            </div>
-          ))}
+        <div className="w-full overflow-x-auto pb-1">
+          <div
+            className="mx-auto grid gap-2.5 sm:gap-3"
+            style={{
+              gridTemplateColumns: `repeat(${cols}, minmax(84px, 1fr))`,
+              minWidth: cols > 3 ? `${cols * 92}px` : undefined,
+            }}
+          >
+            {seats.map((name, idx) => (
+              <div
+                key={`${name}-${idx}`}
+                className={`flex aspect-[4/3] min-w-0 flex-col justify-between rounded-xl border border-slate-200 bg-white p-2 shadow-sm transition-[opacity,transform] duration-300 sm:p-2.5 dark:border-slate-800 dark:bg-slate-900 ${
+                  isRunning ? 'animate-pulse' : ''
+                } ${!done && !isRunning ? 'select-none opacity-40' : ''}`}
+              >
+                <span className="text-[9px] font-bold text-slate-400">
+                  {tr('Bàn', 'Seat')} {idx + 1}
+                </span>
+                <span className="my-auto w-full truncate text-center text-xs font-extrabold text-slate-800 dark:text-white">
+                  {name}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

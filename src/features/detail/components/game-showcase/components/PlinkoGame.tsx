@@ -135,13 +135,13 @@ export function PlinkoGame({ sessionDetails, clientResult }: GameComponentProps)
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center space-y-6 px-4 py-2">
+    <div className="mx-auto flex w-full max-w-xl flex-col items-center space-y-6 px-2 py-2 sm:px-4">
       <p className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
         {tr('Thả bóng Plinko may mắn', 'Plinko Drop')}
       </p>
 
-      <div className="relative mx-auto flex h-[360px] w-[320px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-inner dark:border-slate-800/40 dark:bg-slate-950/40">
-        <canvas ref={canvasRef} width={320} height={360} className="max-w-full" />
+      <div className="relative mx-auto flex w-full max-w-[320px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-inner dark:border-slate-800/40 dark:bg-slate-950/40">
+        <canvas ref={canvasRef} width={320} height={360} className="block h-auto w-full max-w-[320px]" />
       </div>
 
       {!plinkoDone && (

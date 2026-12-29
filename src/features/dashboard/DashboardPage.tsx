@@ -1293,7 +1293,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               type="submit"
               variant="primary"
               size="lg"
-              className="w-full whitespace-nowrap"
+              className="w-full"
               loading={isSubmitting}
               disabled={isSubmitting}
             >
@@ -1305,7 +1305,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <p className="text-[11px] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
                 {isGasSponsored
                   ? tr(
-                      "Ví  trên Arbitrum Sepolia đang được tài trợ phí gas tự động.",
+                      "Ví Google trên Arbitrum Sepolia đang được tài trợ phí gas tự động.",
                       "Your Google wallet on Arbitrum Sepolia has gas fees sponsored automatically.",
                     )
                   : tr(

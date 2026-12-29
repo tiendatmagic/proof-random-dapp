@@ -89,7 +89,7 @@ export function LandingFooter({ onNavigate }: LandingFooterProps) {
             <div className="space-y-2">
               {mainnetAddress && (
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-2 dark:border-slate-800/80 dark:bg-slate-900/60">
-                  <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="min-w-0 truncate font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     ARB ONE — {shortHash(mainnetAddress, 6, 4)}
                   </span>
                   <CopyToClipboard text={mainnetAddress} size="sm" />
@@ -97,7 +97,7 @@ export function LandingFooter({ onNavigate }: LandingFooterProps) {
               )}
               {sepoliaAddress && (
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-2 dark:border-slate-800/80 dark:bg-slate-900/60">
-                  <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="min-w-0 truncate font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     SEPOLIA — {shortHash(sepoliaAddress, 6, 4)}
                   </span>
                   <CopyToClipboard text={sepoliaAddress} size="sm" />

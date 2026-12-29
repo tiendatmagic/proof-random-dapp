@@ -39,7 +39,7 @@ export function StatCard({
       </div>
 
       <div className="mt-3 flex min-w-0 flex-wrap items-baseline justify-between gap-2 sm:mt-4">
-        <h3 className="min-w-0 text-xl font-extrabold tabular-nums text-slate-800 sm:text-2xl @[280px]:text-3xl dark:text-slate-100">
+        <h3 className="min-w-0 break-words text-xl font-extrabold tabular-nums text-slate-800 sm:text-2xl @[280px]:text-3xl dark:text-slate-100">
           {value}
         </h3>
 

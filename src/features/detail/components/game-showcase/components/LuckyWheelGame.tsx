@@ -148,8 +148,8 @@ export function LuckyWheelGame({ sessionDetails, clientResult }: GameComponentPr
         {tr('Vòng quay may mắn', 'Lucky Wheel')}
       </p>
 
-      <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center">
-        <canvas ref={canvasRef} width={300} height={300} className="max-w-full" />
+      <div className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center">
+        <canvas ref={canvasRef} width={300} height={300} className="block h-auto w-full max-w-[300px]" />
 
         <div className="absolute left-1/2 top-0 z-10 h-0 w-0 -translate-x-1/2 -translate-y-1/2 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-primary drop-shadow-md" />
 
