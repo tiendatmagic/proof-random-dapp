@@ -25,11 +25,13 @@ export function isGasSponsoredChain(chainId?: number): boolean {
   return chainId === GAS_SPONSORED_TESTNET_CHAIN_ID;
 }
 
+const IN_APP_AUTH_OPTIONS = ['google', 'github', 'facebook', 'telegram'] as const;
+
 export function createInAppGoogleWallet(chainId?: number): Wallet<'inApp'> {
   if (isGasSponsoredChain(chainId)) {
     return inAppWallet({
       auth: {
-        options: ['google'],
+        options: [...IN_APP_AUTH_OPTIONS],
         mode: 'redirect',
       },
       executionMode: {
@@ -44,7 +46,7 @@ export function createInAppGoogleWallet(chainId?: number): Wallet<'inApp'> {
 
   return inAppWallet({
     auth: {
-      options: ['google'],
+      options: [...IN_APP_AUTH_OPTIONS],
       mode: 'redirect',
     },
   });
@@ -62,8 +64,8 @@ const EXTERNAL_WALLETS: Wallet[] = [
   createWallet('io.metamask'),
   createWallet('com.trustwallet.app'),
   createWallet('com.binance.wallet'),
+  createWallet('com.bitget.web3'),
   createWallet('com.okex.wallet'),
-  createWallet('com.coinbase.wallet'),
 ];
 
 const DEFAULT_SUPPORTED_WALLETS: Wallet[] = [

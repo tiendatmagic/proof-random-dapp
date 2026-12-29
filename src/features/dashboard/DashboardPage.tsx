@@ -911,10 +911,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       <PageHeroBanner
         icon={<Zap className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.2} />}
         eyebrow={getChainLabel(activeChainId)}
-        title={tr('Bốc thăm ngẫu nhiên minh bạch', 'Verifiably Fair Random Draws')}
+        title={tr(
+          "Bốc thăm ngẫu nhiên minh bạch",
+          "Verifiably Fair Random Draws",
+        )}
         description={tr(
-          'Hệ thống quay số & chọn ngẫu nhiên phi tập trung bảo chứng bởi Chainlink VRF v2.5 trên Arbitrum.',
-          'Decentralized random drawing powered by Chainlink VRF v2.5 on Arbitrum.',
+          "Hệ thống quay số & chọn ngẫu nhiên phi tập trung bảo chứng bởi Chainlink VRF v2.5 trên Arbitrum.",
+          "Decentralized random drawing powered by Chainlink VRF v2.5 on Arbitrum.",
         )}
         actions={
           <Button
@@ -924,41 +927,51 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             onClick={() => void loadStats(true)}
             disabled={isStatsLoading}
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isStatsLoading ? 'animate-spin' : ''}`} />
-            {tr('Làm mới', 'Refresh')}
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${isStatsLoading ? "animate-spin" : ""}`}
+            />
+            {tr("Làm mới", "Refresh")}
           </Button>
         }
         metrics={[
           {
-            key: 'sessions',
-            label: tr('Tổng số phiên bốc thăm', 'Total draw sessions'),
+            key: "sessions",
+            label: tr("Tổng số phiên bốc thăm", "Total draw sessions"),
             value:
               isStatsLoading && !hasLoadedStats ? (
                 <Skeleton className="h-6 w-16" />
               ) : (
-                totalSessions.toLocaleString(isEn ? 'en-US' : 'vi-VN')
+                totalSessions.toLocaleString(isEn ? "en-US" : "vi-VN")
               ),
-            sub: tr('Ghi nhận on-chain', 'Recorded on-chain'),
+            sub: tr("Ghi nhận on-chain", "Recorded on-chain"),
           },
           {
-            key: 'fulfilled',
-            label: tr('Lượt quay thành công', 'Fulfilled draws'),
+            key: "fulfilled",
+            label: tr("Lượt quay thành công", "Fulfilled draws"),
             value:
               isStatsLoading && !hasLoadedStats ? (
                 <Skeleton className="h-6 w-16" />
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" strokeWidth={2.4} />
-                  <span>{totalDraws.toLocaleString(isEn ? 'en-US' : 'vi-VN')}</span>
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-emerald-500"
+                    strokeWidth={2.4}
+                  />
+                  <span>
+                    {totalDraws.toLocaleString(isEn ? "en-US" : "vi-VN")}
+                  </span>
                 </span>
               ),
             sub: successRate
-              ? tr(`Tỷ lệ hoàn tất: ${successRate}`, `Completion rate: ${successRate}`)
-              : tr('Chờ lượt quay đầu tiên', 'Awaiting first draw'),
+              ? tr(
+                  `Tỷ lệ hoàn tất: ${successRate}`,
+                  `Completion rate: ${successRate}`,
+                )
+              : tr("Chờ lượt quay đầu tiên", "Awaiting first draw"),
           },
           {
-            key: 'oracle',
-            label: tr('Số dư Oracle (LINK)', 'Oracle balance (LINK)'),
+            key: "oracle",
+            label: tr("Số dư Oracle (LINK)", "Oracle balance (LINK)"),
             value:
               isStatsLoading && !hasLoadedStats ? (
                 <Skeleton className="h-6 w-20" />
@@ -967,7 +980,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               ),
             sub: subscriptionId
               ? `Sub ID: ${shortHash(subscriptionId, 8, 6)}`
-              : tr('Chainlink VRF v2.5', 'Chainlink VRF v2.5'),
+              : tr("Chainlink VRF v2.5", "Chainlink VRF v2.5"),
           },
         ]}
       />
@@ -980,25 +993,28 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           <div className="flex items-center gap-2.5">
             <div className="h-6 w-1.5 rounded-full bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-secondary)]" />
             <h2 className="text-lg font-extrabold text-slate-800 dark:text-white">
-              {tr('Tạo phiên bốc thăm mới', 'Create a new draw session')}
+              {tr("Tạo phiên bốc thăm mới", "Create a new draw session")}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Input
-              label={tr('Tên phiên bốc thăm *', 'Session name *')}
+              label={tr("Tên phiên bốc thăm *", "Session name *")}
               value={eventName}
               onChange={(e) => setEventName(e.target.value)}
-              placeholder={tr('Ví dụ: Giveaway Livestream #12', 'e.g. Livestream Giveaway #12')}
+              placeholder={tr(
+                "Ví dụ: Giveaway Livestream #12",
+                "e.g. Livestream Giveaway #12",
+              )}
               required
             />
             <Input
-              label={tr('Mô tả ngắn', 'Short description')}
+              label={tr("Mô tả ngắn", "Short description")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={tr(
-                'Ví dụ: Tặng 3 phần quà cho người tham gia',
-                'e.g. Pick 3 winners from the community',
+                "Ví dụ: Tặng 3 phần quà cho người tham gia",
+                "e.g. Pick 3 winners from the community",
               )}
             />
           </div>
@@ -1006,7 +1022,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           <div className="space-y-3">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <span className="form-label select-none">
-                {tr('Chế độ quay số / bốc thăm', 'Draw mode')}
+                {tr("Chế độ quay số / bốc thăm", "Draw mode")}
               </span>
               <span className="text-xs font-bold text-primary select-none">
                 {isEn ? selectedMode.labelEn : selectedMode.labelVi}
@@ -1019,13 +1035,37 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 value={modeTab}
                 onChange={(next) => {
                   setModeTab(next);
-                  if (modeQuery) setModeQuery('');
+                  if (modeQuery) setModeQuery("");
                 }}
                 options={[
-                  { value: 'all', label: tr(`Tất cả (${DRAW_MODES.length})`, `All (${DRAW_MODES.length})`) },
-                  { value: 'basic', label: tr(`Cơ bản (${BASIC_MODE_COUNT})`, `Basic (${BASIC_MODE_COUNT})`) },
-                  { value: 'game', label: tr(`Trò chơi (${GAME_MODE_COUNT})`, `Games (${GAME_MODE_COUNT})`) },
-                  { value: 'group', label: tr(`Sự kiện (${GROUP_MODE_COUNT})`, `Events (${GROUP_MODE_COUNT})`) },
+                  {
+                    value: "all",
+                    label: tr(
+                      `Tất cả (${DRAW_MODES.length})`,
+                      `All (${DRAW_MODES.length})`,
+                    ),
+                  },
+                  {
+                    value: "basic",
+                    label: tr(
+                      `Cơ bản (${BASIC_MODE_COUNT})`,
+                      `Basic (${BASIC_MODE_COUNT})`,
+                    ),
+                  },
+                  {
+                    value: "game",
+                    label: tr(
+                      `Trò chơi (${GAME_MODE_COUNT})`,
+                      `Games (${GAME_MODE_COUNT})`,
+                    ),
+                  },
+                  {
+                    value: "group",
+                    label: tr(
+                      `Sự kiện (${GROUP_MODE_COUNT})`,
+                      `Events (${GROUP_MODE_COUNT})`,
+                    ),
+                  },
                 ]}
                 className="max-w-full"
               />
@@ -1034,7 +1074,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 size="sm"
                 value={modeQuery}
                 onChange={setModeQuery}
-                placeholder={tr('Tìm chế độ...', 'Find mode...')}
+                placeholder={tr("Tìm chế độ...", "Find mode...")}
                 className="w-full sm:w-48 sm:shrink-0"
               />
             </div>
@@ -1043,19 +1083,22 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <EmptyState
                 size="sm"
                 icon={<Hash className="h-5 w-5" />}
-                title={tr('Không tìm thấy chế độ phù hợp', 'No matching mode found')}
+                title={tr(
+                  "Không tìm thấy chế độ phù hợp",
+                  "No matching mode found",
+                )}
                 description={tr(
-                  'Thử từ khóa khác hoặc xóa bộ lọc để xem toàn bộ 24 chế độ.',
-                  'Try a different keyword or clear the search to view all 24 modes.',
+                  "Thử từ khóa khác hoặc xóa bộ lọc để xem toàn bộ 24 chế độ.",
+                  "Try a different keyword or clear the search to view all 24 modes.",
                 )}
               >
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => setModeQuery('')}
+                  onClick={() => setModeQuery("")}
                 >
-                  {tr('Xóa tìm kiếm', 'Clear search')}
+                  {tr("Xóa tìm kiếm", "Clear search")}
                 </Button>
               </EmptyState>
             ) : (
@@ -1065,7 +1108,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   const active =
                     drawType === mode.drawType &&
                     (selectedSkin === mode.skin ||
-                      (mode.skin.startsWith('Seating-') && selectedSkin.startsWith('Seating-')));
+                      (mode.skin.startsWith("Seating-") &&
+                        selectedSkin.startsWith("Seating-")));
                   return (
                     <button
                       key={mode.id}
@@ -1073,15 +1117,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       onClick={() => handleSelectMode(mode.drawType, mode.skin)}
                       className={`flex min-w-0 cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left select-none transition-[background-color,transform,scale,box-shadow] duration-150 active:scale-[0.98] ${
                         active
-                          ? 'border-primary/50 bg-primary/10 text-primary'
-                          : 'border-slate-200/60 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800/60 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/50'
+                          ? "border-primary/50 bg-primary/10 text-primary"
+                          : "border-slate-200/60 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800/60 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/50"
                       }`}
                     >
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           active
-                            ? 'bg-primary text-white'
-                            : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                            ? "bg-primary text-white"
+                            : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
                         }`}
                       >
                         <Icon className="h-4 w-4" strokeWidth={2.2} />
@@ -1105,8 +1149,11 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="form-label select-none">
-                  {tr('Danh sách người tham gia / lựa chọn', 'Participants / options')} (
-                  {processedParticipants.length})
+                  {tr(
+                    "Danh sách người tham gia / lựa chọn",
+                    "Participants / options",
+                  )}{" "}
+                  ({processedParticipants.length})
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
@@ -1117,7 +1164,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     onClick={handleFillSampleParticipants}
                   >
                     <Wand2 className="h-3.5 w-3.5" />
-                    {tr('Điền mẫu', 'Sample')}
+                    {tr("Điền mẫu", "Sample")}
                   </Button>
                   {participantsText.length > 0 && (
                     <Button
@@ -1125,10 +1172,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       variant="ghost"
                       size="sm"
                       className="shrink-0 whitespace-nowrap text-slate-500 hover:text-rose-500"
-                      onClick={() => setParticipantsText('')}
+                      onClick={() => setParticipantsText("")}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      {tr('Xóa', 'Clear')}
+                      {tr("Xóa", "Clear")}
                     </Button>
                   )}
                   <input
@@ -1157,8 +1204,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 value={participantsText}
                 onChange={(e) => setParticipantsText(e.target.value)}
                 placeholder={tr(
-                  'Nguyễn Văn A\nTrần Thị B\nLê Minh C\n(Mỗi dòng một người hoặc một lựa chọn)',
-                  'Alice\nBob\nCharlie\n(One participant or option per line)',
+                  "Nguyễn Văn A\nTrần Thị B\nLê Minh C\n(Mỗi dòng một người hoặc một lựa chọn)",
+                  "Alice\nBob\nCharlie\n(One participant or option per line)",
                 )}
               />
 
@@ -1167,39 +1214,40 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <Checkbox
                     checked={optTrimSpaces}
                     onChange={setOptTrimSpaces}
-                    label={tr('Xóa khoảng trắng thừa', 'Trim whitespace')}
+                    label={tr("Xóa khoảng trắng thừa", "Trim whitespace")}
                   />
                   <Checkbox
                     checked={optRemoveEmptyLines}
                     onChange={setOptRemoveEmptyLines}
-                    label={tr('Xóa dòng trống', 'Remove blank lines')}
+                    label={tr("Xóa dòng trống", "Remove blank lines")}
                   />
                   <Checkbox
                     checked={optRemoveDuplicates}
                     onChange={setOptRemoveDuplicates}
-                    label={tr('Loại bỏ trùng lặp', 'Remove duplicates')}
+                    label={tr("Loại bỏ trùng lặp", "Remove duplicates")}
                   />
                 </div>
 
-                {(participantStats.removedDuplicates > 0 || participantStats.removedEmpty > 0) && (
+                {(participantStats.removedDuplicates > 0 ||
+                  participantStats.removedEmpty > 0) && (
                   <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    {tr('Đã lọc:', 'Filtered:')}{' '}
+                    {tr("Đã lọc:", "Filtered:")}{" "}
                     {[
                       participantStats.removedDuplicates > 0
                         ? tr(
                             `${participantStats.removedDuplicates} trùng`,
                             `${participantStats.removedDuplicates} duplicate(s)`,
                           )
-                        : '',
+                        : "",
                       participantStats.removedEmpty > 0
                         ? tr(
                             `${participantStats.removedEmpty} dòng trống`,
                             `${participantStats.removedEmpty} blank`,
                           )
-                        : '',
+                        : "",
                     ]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(" · ")}
                   </span>
                 )}
               </div>
@@ -1210,9 +1258,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         <Card className="space-y-6 lg:sticky lg:top-24 lg:col-span-5 lg:self-start xl:col-span-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Settings2 className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.2} />
+              <Settings2
+                className="h-4 w-4 shrink-0 text-primary"
+                strokeWidth={2.2}
+              />
               <h3 className="text-sm font-extrabold tracking-wider text-slate-800 uppercase dark:text-white">
-                {tr('Cài đặt & Tóm tắt phiên', 'Settings & Summary')}
+                {tr("Cài đặt & Tóm tắt phiên", "Settings & Summary")}
               </h3>
             </div>
 
@@ -1247,19 +1298,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               disabled={isSubmitting}
             >
               <Zap className="h-4 w-4 shrink-0" />
-              {tr('Bắt đầu bốc thăm on-chain', 'Start on-chain draw')}
+              {tr("Bắt đầu bốc thăm on-chain", "Start on-chain draw")}
             </Button>
 
             {activeChainId === 421614 ? (
               <p className="text-[11px] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
                 {isGasSponsored
                   ? tr(
-                      'Ví Google trên Arbitrum Sepolia đang được tài trợ phí gas tự động.',
-                      'Your Google wallet on Arbitrum Sepolia has gas fees sponsored automatically.',
+                      "Ví  trên Arbitrum Sepolia đang được tài trợ phí gas tự động.",
+                      "Your Google wallet on Arbitrum Sepolia has gas fees sponsored automatically.",
                     )
                   : tr(
-                      'Testnet: đăng nhập Google để miễn phí gas, hoặc nhận ETH tại ',
-                      'Testnet: sign in with Google for free gas, or get ETH at ',
+                      "Testnet: đăng nhập Google để miễn phí gas, hoặc nhận ETH tại ",
+                      "Testnet: sign in with Google for free gas, or get ETH at ",
                     )}
                 {!isGasSponsored && (
                   <>
@@ -1270,8 +1321,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       className="inline-flex items-center gap-0.5 font-bold text-primary hover:underline"
                     >
                       Chainlink <ExternalLink className="h-2.5 w-2.5" />
-                    </a>{' '}
-                    /{' '}
+                    </a>{" "}
+                    /{" "}
                     <a
                       href="https://www.alchemy.com/faucets/arbitrum-sepolia"
                       target="_blank"
@@ -1287,8 +1338,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             ) : (
               <p className="text-[11px] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
                 {tr(
-                  'Kết quả được bảo chứng bởi Chainlink VRF v2.5 và lưu minh bạch trên Arbitrum.',
-                  'Results are secured by Chainlink VRF v2.5 and recorded publicly on Arbitrum.',
+                  "Kết quả được bảo chứng bởi Chainlink VRF v2.5 và lưu minh bạch trên Arbitrum.",
+                  "Results are secured by Chainlink VRF v2.5 and recorded publicly on Arbitrum.",
                 )}
               </p>
             )}
@@ -1299,14 +1350,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       <Card className="overflow-hidden !p-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-4 sm:px-6 dark:border-slate-800/60">
           <h3 className="text-base font-extrabold text-slate-800 dark:text-white">
-            {tr('5 Phiên gần đây nhất trên hệ thống', '5 most recent sessions')}
+            {tr("5 Phiên gần đây nhất trên hệ thống", "5 most recent sessions")}
           </h3>
           <button
             type="button"
-            onClick={() => onNavigate('/history')}
+            onClick={() => onNavigate("/history")}
             className="inline-flex cursor-pointer items-center gap-0.5 text-xs font-extrabold whitespace-nowrap text-primary select-none hover:underline"
           >
-            {tr('Xem tất cả lịch sử', 'View all history')}
+            {tr("Xem tất cả lịch sử", "View all history")}
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -1317,10 +1368,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           rowKey={(item) => item.requestId}
           loading={isStatsLoading && !hasLoadedStats}
           emptyIcon={<Hash className="h-7 w-7" />}
-          emptyTitle={tr('Chưa có phiên bốc thăm nào', 'No draw sessions yet')}
+          emptyTitle={tr("Chưa có phiên bốc thăm nào", "No draw sessions yet")}
           emptyDescription={tr(
-            'Chưa có phiên bốc thăm nào được ghi nhận trên mạng này. Hãy tạo phiên đầu tiên ở biểu mẫu phía trên.',
-            'No draw sessions have been recorded on this network yet. Create your first session above.',
+            "Chưa có phiên bốc thăm nào được ghi nhận trên mạng này. Hãy tạo phiên đầu tiên ở biểu mẫu phía trên.",
+            "No draw sessions have been recorded on this network yet. Create your first session above.",
           )}
         />
       </Card>
@@ -1335,12 +1386,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         <div className="space-y-4 py-4 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-4 border-slate-200 border-t-primary animate-spin dark:border-slate-700 dark:border-t-primary" />
           <h3 className="text-lg font-extrabold text-slate-800 dark:text-white">
-            {tr('Giao dịch đang xử lý...', 'Processing transaction...')}
+            {tr("Giao dịch đang xử lý...", "Processing transaction...")}
           </h3>
           <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
             {tr(
-              'Vui lòng xác nhận yêu cầu trên ví điện tử và giữ nguyên màn hình trong khi blockchain xử lý giao dịch.',
-              'Please confirm the request in your wallet and keep this screen open while the blockchain processes the transaction.',
+              "Vui lòng xác nhận yêu cầu trên ví điện tử và giữ nguyên màn hình trong khi blockchain xử lý giao dịch.",
+              "Please confirm the request in your wallet and keep this screen open while the blockchain processes the transaction.",
             )}
           </p>
         </div>
