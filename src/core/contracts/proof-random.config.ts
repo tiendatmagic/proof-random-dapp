@@ -1,3 +1,5 @@
+import { normalizeEvmAddress } from '@/core/utils/blockchain.utils';
+
 export const PROOF_RANDOM_SUPPORTED_CHAIN_IDS = [42161, 421614] as const;
 
 export type ProofRandomChainId = (typeof PROOF_RANDOM_SUPPORTED_CHAIN_IDS)[number];
@@ -8,11 +10,7 @@ const DEFAULT_ARBITRUM_ADDRESS = '0x2491D0ed80EaF42308608F003ceC925929939a94' as
 const DEFAULT_ARBITRUM_SEPOLIA_ADDRESS = '0x509bbbbb45409d6e71cab8c919d921efe3a0a96b' as const;
 
 function resolveContractAddress(envValue: string | undefined, fallback: `0x${string}`): `0x${string}` {
-  const trimmed = envValue?.trim();
-  if (trimmed && /^0x[0-9a-fA-F]{40}$/.test(trimmed)) {
-    return trimmed as `0x${string}`;
-  }
-  return fallback;
+  return normalizeEvmAddress(envValue, { allowZero: false }) ?? fallback;
 }
 
 export const PROOF_RANDOM_CONTRACTS: Record<number, `0x${string}`> = {
