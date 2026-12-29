@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
-  ArrowRight,
   Binary,
   Car,
+  CheckCircle2,
   ChevronRight,
   CircleDot,
   Coins,
   Dices,
+  Disc3,
   ExternalLink,
   Gift,
   Hash,
   LayoutGrid,
-  Link2,
   ListOrdered,
   Palette,
   RefreshCw,
@@ -23,14 +23,20 @@ import {
   Spade,
   Target,
   Ticket,
+  Trash2,
   Upload,
   User,
   Users,
   UsersRound,
   UtensilsCrossed,
+  Wand2,
+  Waypoints,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
+import { useActiveWallet } from 'thirdweb/react';
+import { getChainLabel } from '@/core/config/chains.config';
+import { isInAppWalletGasSponsored } from '@/core/config/thirdweb.config';
 import {
   getDashboardStats,
   getDrawTypeBadgeClass,
@@ -42,18 +48,21 @@ import {
 import { useI18n } from '@/core/contexts/i18n.context';
 import { useToast } from '@/core/contexts/toast.context';
 import { useProofRandom } from '@/core/hooks/useProofRandom';
-import { shortAddress } from '@/core/utils/blockchain.utils';
+import { getChainColor, shortAddress } from '@/core/utils/blockchain.utils';
 import {
-  Alert,
   Button,
   Card,
   Checkbox,
+  EmptyState,
   Input,
+  KeyValueList,
   Modal,
-  PageHeader,
-  SkeletonLoader,
-  StatCard,
+  PageHeroBanner,
+  SearchInput,
+  Skeleton,
+  TabGroup,
   Table,
+  type KeyValueItem,
   type TableColumn,
 } from '@/shared/components';
 import { DrawConfigPanel } from './components/DrawConfigPanel';
@@ -62,8 +71,12 @@ interface DashboardPageProps {
   onNavigate: (path: string) => void;
 }
 
+type DrawModeCategory = 'basic' | 'game' | 'group';
+type DrawModeTab = 'all' | DrawModeCategory;
+
 interface DrawModeOption {
   id: string;
+  category: DrawModeCategory;
   drawType: number;
   skin: string;
   labelVi: string;
@@ -71,6 +84,24 @@ interface DrawModeOption {
   subtitle: string;
   icon: LucideIcon;
 }
+
+const DEFAULT_PARTICIPANTS_VI = [
+  'Nguyễn Minh Anh',
+  'Trần Quốc Bảo',
+  'Lê Hoàng Châu',
+  'Phạm Gia Huy',
+  'Võ Thảo Vy',
+  'Đặng Đức Mạnh',
+].join('\n');
+
+const DEFAULT_PARTICIPANTS_EN = [
+  'Alice Nguyen',
+  'Bob Tran',
+  'Charlie Le',
+  'Diana Pham',
+  'Ethan Vo',
+  'Fiona Dang',
+].join('\n');
 
 const DEFAULT_WHAT_TO_EAT = [
   'Cơm tấm Sườn Bì Chả',
@@ -82,6 +113,17 @@ const DEFAULT_WHAT_TO_EAT = [
   'Bún Đậu Mắm Tôm',
   'Sushi Nhật Bản',
   'Lẩu Thái Cay CoCo',
+].join('\n');
+
+const DEFAULT_WHAT_TO_EAT_EN = [
+  'Grilled Pork Broken Rice',
+  'Beef Pho',
+  'Hanoi Bun Cha',
+  'Crispy Fried Chicken',
+  'Banh Mi Sandwich',
+  'Seafood Pizza',
+  'Salmon Sushi',
+  'Spicy Thai Hotpot',
 ].join('\n');
 
 const DEFAULT_TAROT_DECK = [
@@ -109,32 +151,61 @@ const DEFAULT_TAROT_DECK = [
   'The World (Thế Giới)',
 ].join('\n');
 
+const DEFAULT_TAROT_DECK_EN = [
+  'The Fool',
+  'The Magician',
+  'The High Priestess',
+  'The Empress',
+  'The Emperor',
+  'The Hierophant',
+  'The Lovers',
+  'The Chariot',
+  'Strength',
+  'The Hermit',
+  'Wheel of Fortune',
+  'Justice',
+  'The Hanged Man',
+  'Death',
+  'Temperance',
+  'The Devil',
+  'The Tower',
+  'The Star',
+  'The Moon',
+  'The Sun',
+  'Judgement',
+  'The World',
+].join('\n');
+
 const DRAW_MODES: readonly DrawModeOption[] = [
-  { id: 'num', drawType: 1, skin: '', labelVi: 'Quay số', labelEn: 'Random Number', subtitle: 'Min – Max', icon: Hash },
-  { id: 'name', drawType: 2, skin: '', labelVi: 'Quay 1 tên', labelEn: 'Random Name', subtitle: 'Single Pick', icon: User },
-  { id: 'multi', drawType: 3, skin: '', labelVi: 'Nhiều người thắng', labelEn: 'Multiple Winners', subtitle: 'K Unique', icon: Users },
-  { id: 'coin', drawType: 4, skin: '', labelVi: 'Lật đồng xu', labelEn: 'Coin Flip', subtitle: 'Heads / Tails', icon: Coins },
-  { id: 'dice', drawType: 5, skin: '', labelVi: 'Xúc xắc', labelEn: 'Dice Roll', subtitle: '6 / 20 Sides', icon: Dices },
-  { id: 'evenodd', drawType: 6, skin: '', labelVi: 'Chẵn / Lẻ', labelEn: 'Even / Odd', subtitle: '50 / 50', icon: Binary },
-  { id: 'color', drawType: 7, skin: '', labelVi: 'Màu ngẫu nhiên', labelEn: 'Random Color', subtitle: 'HEX Code', icon: Palette },
-  { id: 'letter', drawType: 8, skin: '', labelVi: 'Chữ cái', labelEn: 'Random Letter', subtitle: 'A – Z', icon: Sparkles },
-  { id: 'team', drawType: 9, skin: '', labelVi: 'Chia đội', labelEn: 'Random Team', subtitle: 'Balanced Split', icon: UsersRound },
-  { id: 'wheel', drawType: 2, skin: 'LuckyWheel', labelVi: 'Vòng quay may mắn', labelEn: 'Lucky Wheel', subtitle: 'Spin Wheel', icon: CircleDot },
-  { id: 'racing', drawType: 2, skin: 'Racing', labelVi: 'Đua xe ngẫu nhiên', labelEn: 'Random Racing', subtitle: 'Live Race', icon: Car },
-  { id: 'box', drawType: 2, skin: 'MysteryBox', labelVi: 'Hộp quà bí ẩn', labelEn: 'Mystery Box', subtitle: 'Reveal Gift', icon: Gift },
-  { id: 'baucua', drawType: 5, skin: 'BauCua', labelVi: 'Bầu Cua Tôm Cá', labelEn: 'Bau Cua Dice', subtitle: '3 Dice', icon: Shell },
-  { id: 'scratch', drawType: 1, skin: 'ScratchCard', labelVi: 'Vé số cào', labelEn: 'Scratch Card', subtitle: '1 – 100', icon: Ticket },
-  { id: 'vietlott', drawType: 1, skin: 'Vietlott', labelVi: 'Xổ số Vietlott', labelEn: 'Vietlott Lottery', subtitle: 'Power / Mega / Keno', icon: Target },
-  { id: 'plinko', drawType: 2, skin: 'Plinko', labelVi: 'Thả bóng Plinko', labelEn: 'Plinko Drop', subtitle: 'Plinko Board', icon: ArrowRight },
-  { id: 'slot', drawType: 2, skin: 'SlotMachine', labelVi: 'Slot Machine', labelEn: 'Slot Machine', subtitle: 'Slot Reels', icon: Zap },
-  { id: 'card', drawType: 2, skin: 'CardDraw', labelVi: 'Bốc bài tây', labelEn: 'Card Draw', subtitle: 'Shuffle & Draw', icon: Spade },
-  { id: 'oantuti', drawType: 1, skin: 'OanTuTi', labelVi: 'Oản tù tì', labelEn: 'Rock Paper Scissors', subtitle: 'Player vs CPU', icon: Scissors },
-  { id: 'sequence', drawType: 3, skin: 'Sequence', labelVi: 'Thứ tự ngẫu nhiên', labelEn: 'Random Sequence', subtitle: 'Shuffle List', icon: ListOrdered },
-  { id: 'seating', drawType: 3, skin: 'Seating-4', labelVi: 'Sơ đồ chỗ ngồi', labelEn: 'Seating Chart', subtitle: 'Grid Layout', icon: LayoutGrid },
-  { id: 'eat', drawType: 2, skin: 'WhatToEat', labelVi: 'Hôm nay ăn gì?', labelEn: 'What to Eat?', subtitle: 'Meal Picker', icon: UtensilsCrossed },
-  { id: 'tarot', drawType: 2, skin: 'Tarot', labelVi: 'Rút bài Tarot', labelEn: 'Tarot Reading', subtitle: '22 Cards', icon: Shuffle },
-  { id: 'bingo', drawType: 1, skin: 'Bingo', labelVi: 'Quay số Bingo', labelEn: 'Bingo Caller', subtitle: '1 – 90', icon: RefreshCw },
+  { id: 'num', category: 'basic', drawType: 1, skin: '', labelVi: 'Quay số', labelEn: 'Random Number', subtitle: 'Min – Max', icon: Hash },
+  { id: 'name', category: 'basic', drawType: 2, skin: '', labelVi: 'Quay 1 tên', labelEn: 'Random Name', subtitle: 'Single Pick', icon: User },
+  { id: 'multi', category: 'basic', drawType: 3, skin: '', labelVi: 'Nhiều người thắng', labelEn: 'Multiple Winners', subtitle: 'K Unique', icon: Users },
+  { id: 'coin', category: 'basic', drawType: 4, skin: '', labelVi: 'Lật đồng xu', labelEn: 'Coin Flip', subtitle: 'Heads / Tails', icon: Coins },
+  { id: 'dice', category: 'basic', drawType: 5, skin: '', labelVi: 'Xúc xắc', labelEn: 'Dice Roll', subtitle: '6 / 20 Sides', icon: Dices },
+  { id: 'evenodd', category: 'basic', drawType: 6, skin: '', labelVi: 'Chẵn / Lẻ', labelEn: 'Even / Odd', subtitle: '50 / 50', icon: Binary },
+  { id: 'color', category: 'basic', drawType: 7, skin: '', labelVi: 'Màu ngẫu nhiên', labelEn: 'Random Color', subtitle: 'HEX Code', icon: Palette },
+  { id: 'letter', category: 'basic', drawType: 8, skin: '', labelVi: 'Chữ cái', labelEn: 'Random Letter', subtitle: 'A – Z', icon: Sparkles },
+  { id: 'team', category: 'basic', drawType: 9, skin: '', labelVi: 'Chia đội', labelEn: 'Random Team', subtitle: 'Balanced Split', icon: UsersRound },
+  { id: 'wheel', category: 'game', drawType: 2, skin: 'LuckyWheel', labelVi: 'Vòng quay may mắn', labelEn: 'Lucky Wheel', subtitle: 'Spin Wheel', icon: CircleDot },
+  { id: 'racing', category: 'game', drawType: 2, skin: 'Racing', labelVi: 'Đua xe ngẫu nhiên', labelEn: 'Random Racing', subtitle: 'Live Race', icon: Car },
+  { id: 'box', category: 'game', drawType: 2, skin: 'MysteryBox', labelVi: 'Hộp quà bí ẩn', labelEn: 'Mystery Box', subtitle: 'Reveal Gift', icon: Gift },
+  { id: 'baucua', category: 'game', drawType: 5, skin: 'BauCua', labelVi: 'Bầu Cua Tôm Cá', labelEn: 'Bau Cua Dice', subtitle: '3 Dice', icon: Shell },
+  { id: 'scratch', category: 'game', drawType: 1, skin: 'ScratchCard', labelVi: 'Vé số cào', labelEn: 'Scratch Card', subtitle: '1 – 100', icon: Ticket },
+  { id: 'vietlott', category: 'game', drawType: 1, skin: 'Vietlott', labelVi: 'Xổ số Vietlott', labelEn: 'Vietlott Lottery', subtitle: 'Power / Mega / Keno', icon: Target },
+  { id: 'plinko', category: 'game', drawType: 2, skin: 'Plinko', labelVi: 'Thả bóng Plinko', labelEn: 'Plinko Drop', subtitle: 'Plinko Board', icon: Waypoints },
+  { id: 'slot', category: 'game', drawType: 2, skin: 'SlotMachine', labelVi: 'Slot Machine', labelEn: 'Slot Machine', subtitle: 'Slot Reels', icon: Zap },
+  { id: 'card', category: 'game', drawType: 2, skin: 'CardDraw', labelVi: 'Bốc bài tây', labelEn: 'Card Draw', subtitle: 'Shuffle & Draw', icon: Spade },
+  { id: 'oantuti', category: 'game', drawType: 1, skin: 'OanTuTi', labelVi: 'Oản tù tì', labelEn: 'Rock Paper Scissors', subtitle: 'Player vs CPU', icon: Scissors },
+  { id: 'sequence', category: 'group', drawType: 3, skin: 'Sequence', labelVi: 'Thứ tự ngẫu nhiên', labelEn: 'Random Sequence', subtitle: 'Shuffle List', icon: ListOrdered },
+  { id: 'seating', category: 'group', drawType: 3, skin: 'Seating-4', labelVi: 'Sơ đồ chỗ ngồi', labelEn: 'Seating Chart', subtitle: 'Grid Layout', icon: LayoutGrid },
+  { id: 'eat', category: 'group', drawType: 2, skin: 'WhatToEat', labelVi: 'Hôm nay ăn gì?', labelEn: 'What to Eat?', subtitle: 'Meal Picker', icon: UtensilsCrossed },
+  { id: 'tarot', category: 'group', drawType: 2, skin: 'Tarot', labelVi: 'Rút bài Tarot', labelEn: 'Tarot Reading', subtitle: '22 Cards', icon: Shuffle },
+  { id: 'bingo', category: 'group', drawType: 1, skin: 'Bingo', labelVi: 'Quay số Bingo', labelEn: 'Bingo Caller', subtitle: '1 – 90', icon: Disc3 },
 ];
+
+const BASIC_MODE_COUNT = DRAW_MODES.filter((m) => m.category === 'basic').length;
+const GAME_MODE_COUNT = DRAW_MODES.filter((m) => m.category === 'game').length;
+const GROUP_MODE_COUNT = DRAW_MODES.filter((m) => m.category === 'group').length;
 
 function createDefaultEventName(isEn: boolean): string {
   const now = new Date();
@@ -165,6 +236,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     requestDraw,
     isSubmitting,
   } = useProofRandom();
+  const activeWallet = useActiveWallet();
+  const isGasSponsored = isInAppWalletGasSponsored(activeWallet);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [totalSessions, setTotalSessions] = useState(0);
@@ -173,12 +246,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const [subscriptionId, setSubscriptionId] = useState('');
   const [recentDraws, setRecentDraws] = useState<DrawSessionDetails[]>([]);
   const [isStatsLoading, setIsStatsLoading] = useState(true);
+  const [hasLoadedStats, setHasLoadedStats] = useState(false);
 
   const [eventName, setEventName] = useState(() => createDefaultEventName(lang === 'en'));
   const [description, setDescription] = useState('');
   const [participantsText, setParticipantsText] = useState('');
   const [drawType, setDrawType] = useState(2);
   const [selectedSkin, setSelectedSkin] = useState('');
+  const [modeTab, setModeTab] = useState<DrawModeTab>('all');
+  const [modeQuery, setModeQuery] = useState('');
 
   const [optRemoveDuplicates, setOptRemoveDuplicates] = useState(true);
   const [optTrimSpaces, setOptTrimSpaces] = useState(true);
@@ -206,6 +282,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         console.warn('[Dashboard] Failed to load stats:', err);
       } finally {
         setIsStatsLoading(false);
+        setHasLoadedStats(true);
       }
     },
     [activeChainId],
@@ -216,23 +293,188 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     void loadStats(false);
   }, [isWalletConnecting, loadStats]);
 
-  const processedParticipants = useMemo(() => {
-    if (!participantsText.trim()) return [];
+  const participantStats = useMemo(() => {
+    if (!participantsText.trim()) {
+      return { items: [] as string[], removedEmpty: 0, removedDuplicates: 0 };
+    }
     let lines = participantsText.split('\n');
     if (optTrimSpaces) {
       lines = lines.map((line) => line.trim());
     }
+    let removedEmpty = 0;
     if (optRemoveEmptyLines) {
+      const before = lines.length;
       lines = lines.filter((line) => line !== '');
+      removedEmpty = before - lines.length;
     }
+    let removedDuplicates = 0;
     if (optRemoveDuplicates) {
+      const before = lines.length;
       lines = Array.from(new Set(lines));
+      removedDuplicates = before - lines.length;
     }
-    return lines;
+    return { items: lines, removedEmpty, removedDuplicates };
   }, [participantsText, optTrimSpaces, optRemoveEmptyLines, optRemoveDuplicates]);
+
+  const processedParticipants = participantStats.items;
+
+  const filteredModes = useMemo(() => {
+    const query = modeQuery.trim().toLowerCase();
+    if (query) {
+      return DRAW_MODES.filter(
+        (m) =>
+          m.labelVi.toLowerCase().includes(query) ||
+          m.labelEn.toLowerCase().includes(query) ||
+          m.subtitle.toLowerCase().includes(query),
+      );
+    }
+    if (modeTab === 'all') return DRAW_MODES;
+    return DRAW_MODES.filter((m) => m.category === modeTab);
+  }, [modeQuery, modeTab]);
+
+  const selectedMode = useMemo(
+    () =>
+      DRAW_MODES.find(
+        (m) =>
+          m.drawType === drawType &&
+          (m.skin === selectedSkin ||
+            (m.skin.startsWith('Seating-') && selectedSkin.startsWith('Seating-'))),
+      ) ?? DRAW_MODES[0],
+    [drawType, selectedSkin],
+  );
 
   const showParticipantsInput =
     (drawType === 2 || drawType === 3 || drawType === 9) && selectedSkin !== 'Bingo';
+
+  const summaryItems = useMemo<KeyValueItem[]>(() => {
+    let scopeValue: string;
+    if (selectedSkin === 'Bingo') {
+      scopeValue = tr(`1 – 90 · ${numWinners} bóng`, `1 – 90 · ${numWinners} balls`);
+    } else if (selectedSkin === 'ScratchCard') {
+      scopeValue = tr('Vé cào 1 – 100', 'Scratch range 1 – 100');
+    } else if (selectedSkin === 'Vietlott') {
+      scopeValue = tr('Bộ số Power / Mega / Keno', 'Power / Mega / Keno');
+    } else if (selectedSkin === 'OanTuTi') {
+      scopeValue = tr('Người chơi vs Máy', 'Player vs CPU');
+    } else if (selectedSkin === 'BauCua') {
+      scopeValue = tr('3 xúc xắc linh vật', '3 mascot dice');
+    } else if (drawType === 1) {
+      scopeValue = tr(
+        `${numMin} – ${numMax} · ${numWinners} số`,
+        `${numMin} – ${numMax} · ${numWinners} pick(s)`,
+      );
+    } else if (drawType === 4) {
+      scopeValue = tr(`${numWinners} đồng xu`, `${numWinners} coin(s)`);
+    } else if (drawType === 5) {
+      scopeValue = tr(
+        `${numWinners} viên · ${diceSides} mặt`,
+        `${numWinners} dice · ${diceSides} sides`,
+      );
+    } else if (drawType === 6) {
+      scopeValue = tr('Chẵn hoặc Lẻ (50/50)', 'Even or Odd (50/50)');
+    } else if (drawType === 7) {
+      scopeValue = tr('Mã màu HEX ngẫu nhiên', 'Random HEX color');
+    } else if (drawType === 8) {
+      scopeValue = tr(`A – Z · ${numWinners} chữ`, `A – Z · ${numWinners} letter(s)`);
+    } else if (drawType === 9) {
+      scopeValue = tr(
+        `${processedParticipants.length} mục → ${numTeams} đội`,
+        `${processedParticipants.length} entries → ${numTeams} teams`,
+      );
+    } else if (selectedSkin === 'Sequence') {
+      scopeValue = tr(
+        `Xáo trộn ${processedParticipants.length} mục`,
+        `Shuffle ${processedParticipants.length} entries`,
+      );
+    } else if (selectedSkin.startsWith('Seating-')) {
+      const cols = selectedSkin.split('-')[1] ?? '4';
+      scopeValue = tr(
+        `${processedParticipants.length} chỗ · ${cols} cột`,
+        `${processedParticipants.length} seats · ${cols} cols`,
+      );
+    } else if (drawType === 3 || ((selectedSkin === 'WhatToEat' || selectedSkin === 'Tarot') && numWinners > 1)) {
+      scopeValue = tr(
+        `${processedParticipants.length} mục · chọn ${numWinners}`,
+        `${processedParticipants.length} entries · pick ${numWinners}`,
+      );
+    } else {
+      scopeValue = tr(
+        `${processedParticipants.length} mục · chọn 1`,
+        `${processedParticipants.length} entries · pick 1`,
+      );
+    }
+
+    const walletStatusNode = !isWalletConnected ? (
+      <span className="text-amber-600 dark:text-amber-400">
+        {tr('Chưa kết nối ví', 'Wallet disconnected')}
+      </span>
+    ) : isWrongProofRandomChain ? (
+      <span className="text-rose-600 dark:text-rose-400">
+        {tr('Sai mạng Arbitrum', 'Wrong network')}
+      </span>
+    ) : isGasSponsored ? (
+      <span className="text-emerald-600 dark:text-emerald-400">
+        {tr('Miễn phí (tài trợ gas)', 'Free (gas sponsored)')}
+      </span>
+    ) : (
+      <span className="text-slate-700 dark:text-slate-200">
+        {tr('Ví tự trả gas (ETH)', 'Paid by wallet (ETH)')}
+      </span>
+    );
+
+    const SelectedIcon = selectedMode.icon;
+    return [
+      {
+        key: 'mode',
+        label: tr('Chế độ', 'Mode'),
+        value: (
+          <span className="inline-flex items-center gap-1.5 text-primary">
+            <SelectedIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+            <span className="truncate">{isEn ? selectedMode.labelEn : selectedMode.labelVi}</span>
+          </span>
+        ),
+      },
+      {
+        key: 'scope',
+        label: tr('Cấu hình', 'Scope'),
+        value: scopeValue,
+      },
+      {
+        key: 'network',
+        label: tr('Mạng', 'Network'),
+        value: (
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: getChainColor(activeChainId) }}
+            />
+            <span>{getChainLabel(activeChainId)}</span>
+          </span>
+        ),
+      },
+      {
+        key: 'gas',
+        label: tr('Phí giao dịch', 'Transaction fee'),
+        value: walletStatusNode,
+      },
+    ];
+  }, [
+    activeChainId,
+    diceSides,
+    drawType,
+    isEn,
+    isGasSponsored,
+    isWalletConnected,
+    isWrongProofRandomChain,
+    numMax,
+    numMin,
+    numTeams,
+    numWinners,
+    processedParticipants.length,
+    selectedMode,
+    selectedSkin,
+    tr,
+  ]);
 
   const recentColumns = useMemo<TableColumn<DrawSessionDetails>[]>(
     () => [
@@ -242,7 +484,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         cellClassName: 'max-w-[260px] truncate font-extrabold text-slate-800 dark:text-white',
         render: (_, item) => {
           const { title } = splitEventNameAndDescription(item.eventName);
-          return title || `${tr('Phiên', 'Session')} #${item.requestId}`;
+          return (
+            <button
+              type="button"
+              onClick={() => onNavigate(`/detail/${item.requestId}`)}
+              className="max-w-full cursor-pointer truncate text-left font-extrabold text-slate-800 select-none hover:text-primary hover:underline dark:text-white"
+            >
+              {title || `${tr('Phiên', 'Session')} #${item.requestId}`}
+            </button>
+          );
         },
       },
       {
@@ -332,21 +582,33 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         participantsText.includes('Nguyễn Văn A') ||
         participantsText.includes('The Fool')
       ) {
-        setParticipantsText(DEFAULT_WHAT_TO_EAT);
+        setParticipantsText(isEn ? DEFAULT_WHAT_TO_EAT_EN : DEFAULT_WHAT_TO_EAT);
       }
     } else if (skin === 'Tarot') {
       if (
         !participantsText.trim() ||
         participantsText.includes('Nguyễn Văn A') ||
-        participantsText.includes('Cơm tấm')
+        participantsText.includes('Cơm tấm') ||
+        participantsText.includes('Grilled Pork Broken Rice')
       ) {
-        setParticipantsText(DEFAULT_TAROT_DECK);
+        setParticipantsText(isEn ? DEFAULT_TAROT_DECK_EN : DEFAULT_TAROT_DECK);
       }
     } else if (
       participantsText.includes('Cơm tấm Sườn Bì Chả') ||
+      participantsText.includes('Grilled Pork Broken Rice') ||
       participantsText.includes('The Fool')
     ) {
       setParticipantsText('');
+    }
+  }
+
+  function handleFillSampleParticipants() {
+    if (selectedSkin === 'WhatToEat') {
+      setParticipantsText(isEn ? DEFAULT_WHAT_TO_EAT_EN : DEFAULT_WHAT_TO_EAT);
+    } else if (selectedSkin === 'Tarot') {
+      setParticipantsText(isEn ? DEFAULT_TAROT_DECK_EN : DEFAULT_TAROT_DECK);
+    } else {
+      setParticipantsText(isEn ? DEFAULT_PARTICIPANTS_EN : DEFAULT_PARTICIPANTS_VI);
     }
   }
 
@@ -641,9 +903,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     }
   }
 
+  const successRate =
+    totalSessions > 0 ? `${Math.round((totalDraws / totalSessions) * 100)}%` : undefined;
+
   return (
     <div className="space-y-6">
-      <PageHeader
+      <PageHeroBanner
+        icon={<Zap className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.2} />}
+        eyebrow={getChainLabel(activeChainId)}
         title={tr('Bốc thăm ngẫu nhiên minh bạch', 'Verifiably Fair Random Draws')}
         description={tr(
           'Hệ thống quay số & chọn ngẫu nhiên phi tập trung bảo chứng bởi Chainlink VRF v2.5 trên Arbitrum.',
@@ -653,7 +920,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           <Button
             variant="secondary"
             size="sm"
-            className="whitespace-nowrap shrink-0"
+            className="shrink-0 whitespace-nowrap"
             onClick={() => void loadStats(true)}
             disabled={isStatsLoading}
           >
@@ -661,112 +928,150 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             {tr('Làm mới', 'Refresh')}
           </Button>
         }
+        metrics={[
+          {
+            key: 'sessions',
+            label: tr('Tổng số phiên bốc thăm', 'Total draw sessions'),
+            value:
+              isStatsLoading && !hasLoadedStats ? (
+                <Skeleton className="h-6 w-16" />
+              ) : (
+                totalSessions.toLocaleString(isEn ? 'en-US' : 'vi-VN')
+              ),
+            sub: tr('Ghi nhận on-chain', 'Recorded on-chain'),
+          },
+          {
+            key: 'fulfilled',
+            label: tr('Lượt quay thành công', 'Fulfilled draws'),
+            value:
+              isStatsLoading && !hasLoadedStats ? (
+                <Skeleton className="h-6 w-16" />
+              ) : (
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" strokeWidth={2.4} />
+                  <span>{totalDraws.toLocaleString(isEn ? 'en-US' : 'vi-VN')}</span>
+                </span>
+              ),
+            sub: successRate
+              ? tr(`Tỷ lệ hoàn tất: ${successRate}`, `Completion rate: ${successRate}`)
+              : tr('Chờ lượt quay đầu tiên', 'Awaiting first draw'),
+          },
+          {
+            key: 'oracle',
+            label: tr('Số dư Oracle (LINK)', 'Oracle balance (LINK)'),
+            value:
+              isStatsLoading && !hasLoadedStats ? (
+                <Skeleton className="h-6 w-20" />
+              ) : (
+                linkBalance
+              ),
+            sub: subscriptionId
+              ? `Sub ID: ${shortHash(subscriptionId, 8, 6)}`
+              : tr('Chainlink VRF v2.5', 'Chainlink VRF v2.5'),
+          },
+        ]}
       />
 
-      {isStatsLoading ? (
-        <SkeletonLoader type="card-grid" cards={3} showHeader={false} />
-      ) : (
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard
-            title={tr('Tổng số phiên bốc thăm', 'Total draw sessions')}
-            value={totalSessions}
-            icon={<Hash className="h-5 w-5" strokeWidth={2.2} />}
-          />
-          <StatCard
-            title={tr('Lượt quay thành công', 'Fulfilled draws')}
-            value={totalDraws}
-            icon={<RefreshCw className="h-5 w-5" strokeWidth={2.2} />}
-            iconBgGradient="from-emerald-500 to-teal-600"
-          />
-          <StatCard
-            title={tr('Số dư Oracle (LINK)', 'Oracle balance (LINK)')}
-            value={linkBalance}
-            subtitle={subscriptionId ? `Sub ID: ${shortHash(subscriptionId, 8, 6)}` : undefined}
-            icon={<Link2 className="h-5 w-5" strokeWidth={2.2} />}
-            iconBgGradient="from-sky-500 to-blue-600"
-          />
-        </section>
-      )}
-
-      {activeChainId === 421614 && (
-        <Alert
-          type="warning"
-          variant="soft"
-          title={tr(
-            'Đang sử dụng mạng thử nghiệm Arbitrum Sepolia',
-            'You are using Arbitrum Sepolia Testnet',
-          )}
-        >
-          <p className="text-xs leading-relaxed">
-            {tr(
-              'Đăng nhập bằng Google trên Arbitrum Sepolia được tài trợ gas miễn phí tự động. Nếu dùng ví ngoài (như MetaMask) chưa đủ ETH làm phí gas, bạn có thể nhận Faucet miễn phí tại ',
-              'Signing in with Google on Arbitrum Sepolia automatically sponsors gas fees for free. If you use an external wallet (like MetaMask) and need testnet ETH for gas, claim free tokens from ',
-            )}
-            <a
-              href="https://faucets.chain.link/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 font-bold underline"
-            >
-              Chainlink Faucet <ExternalLink className="h-3 w-3" />
-            </a>{' '}
-            {tr('hoặc ', 'or ')}
-            <a
-              href="https://www.alchemy.com/faucets/arbitrum-sepolia"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 font-bold underline"
-            >
-              Alchemy Faucet <ExternalLink className="h-3 w-3" />
-            </a>
-            .
-          </p>
-        </Alert>
-      )}
-
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="space-y-6 lg:col-span-2">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800/60">
+      <form
+        onSubmit={(e) => void handleSubmit(e)}
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
+        <Card className="space-y-6 lg:col-span-7 xl:col-span-8">
+          <div className="flex items-center gap-2.5">
             <div className="h-6 w-1.5 rounded-full bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-secondary)]" />
             <h2 className="text-lg font-extrabold text-slate-800 dark:text-white">
               {tr('Tạo phiên bốc thăm mới', 'Create a new draw session')}
             </h2>
           </div>
 
-          <form onSubmit={(e) => void handleSubmit(e)} className="space-y-6">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Input
-                label={tr('Tên phiên bốc thăm *', 'Session name *')}
-                value={eventName}
-                onChange={(e) => setEventName(e.target.value)}
-                placeholder={tr('Ví dụ: Giveaway Livestream #12', 'e.g. Livestream Giveaway #12')}
-                required
-              />
-              <Input
-                label={tr('Mô tả ngắn', 'Short description')}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder={tr(
-                  'Ví dụ: Tặng 3 phần quà cho người tham gia',
-                  'e.g. Pick 3 winners from the community',
-                )}
-              />
-            </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input
+              label={tr('Tên phiên bốc thăm *', 'Session name *')}
+              value={eventName}
+              onChange={(e) => setEventName(e.target.value)}
+              placeholder={tr('Ví dụ: Giveaway Livestream #12', 'e.g. Livestream Giveaway #12')}
+              required
+            />
+            <Input
+              label={tr('Mô tả ngắn', 'Short description')}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder={tr(
+                'Ví dụ: Tặng 3 phần quà cho người tham gia',
+                'e.g. Pick 3 winners from the community',
+              )}
+            />
+          </div>
 
-            <div className="space-y-2.5">
+          <div className="space-y-3">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <span className="form-label select-none">
                 {tr('Chế độ quay số / bốc thăm', 'Draw mode')}
               </span>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {DRAW_MODES.map((mode) => {
+              <span className="text-xs font-bold text-primary select-none">
+                {isEn ? selectedMode.labelEn : selectedMode.labelVi}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <TabGroup
+                size="sm"
+                value={modeTab}
+                onChange={(next) => {
+                  setModeTab(next);
+                  if (modeQuery) setModeQuery('');
+                }}
+                options={[
+                  { value: 'all', label: tr(`Tất cả (${DRAW_MODES.length})`, `All (${DRAW_MODES.length})`) },
+                  { value: 'basic', label: tr(`Cơ bản (${BASIC_MODE_COUNT})`, `Basic (${BASIC_MODE_COUNT})`) },
+                  { value: 'game', label: tr(`Trò chơi (${GAME_MODE_COUNT})`, `Games (${GAME_MODE_COUNT})`) },
+                  { value: 'group', label: tr(`Sự kiện (${GROUP_MODE_COUNT})`, `Events (${GROUP_MODE_COUNT})`) },
+                ]}
+                className="max-w-full"
+              />
+
+              <SearchInput
+                size="sm"
+                value={modeQuery}
+                onChange={setModeQuery}
+                placeholder={tr('Tìm chế độ...', 'Find mode...')}
+                className="w-full sm:w-48 sm:shrink-0"
+              />
+            </div>
+
+            {filteredModes.length === 0 ? (
+              <EmptyState
+                size="sm"
+                icon={<Hash className="h-5 w-5" />}
+                title={tr('Không tìm thấy chế độ phù hợp', 'No matching mode found')}
+                description={tr(
+                  'Thử từ khóa khác hoặc xóa bộ lọc để xem toàn bộ 24 chế độ.',
+                  'Try a different keyword or clear the search to view all 24 modes.',
+                )}
+              >
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setModeQuery('')}
+                >
+                  {tr('Xóa tìm kiếm', 'Clear search')}
+                </Button>
+              </EmptyState>
+            ) : (
+              <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3">
+                {filteredModes.map((mode) => {
                   const Icon = mode.icon;
-                  const active = drawType === mode.drawType && selectedSkin === mode.skin;
+                  const active =
+                    drawType === mode.drawType &&
+                    (selectedSkin === mode.skin ||
+                      (mode.skin.startsWith('Seating-') && selectedSkin.startsWith('Seating-')));
                   return (
                     <button
                       key={mode.id}
                       type="button"
                       onClick={() => handleSelectMode(mode.drawType, mode.skin)}
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left select-none transition-[background-color,transform,scale,box-shadow] duration-150 active:scale-[0.98] ${
+                      className={`flex min-w-0 cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left select-none transition-[background-color,transform,scale,box-shadow] duration-150 active:scale-[0.98] ${
                         active
                           ? 'border-primary/50 bg-primary/10 text-primary'
                           : 'border-slate-200/60 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800/60 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/50'
@@ -793,48 +1098,72 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   );
                 })}
               </div>
-            </div>
+            )}
+          </div>
 
-            {showParticipantsInput && (
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="form-label select-none">
-                    {tr('Danh sách người tham gia / lựa chọn', 'Participants / options')} (
-                    {processedParticipants.length})
-                  </span>
-                  <div>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".csv,.txt"
-                      onChange={handleCsvFileSelected}
-                      className="hidden"
-                    />
+          {showParticipantsInput && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="form-label select-none">
+                  {tr('Danh sách người tham gia / lựa chọn', 'Participants / options')} (
+                  {processedParticipants.length})
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    className="shrink-0 whitespace-nowrap"
+                    onClick={handleFillSampleParticipants}
+                  >
+                    <Wand2 className="h-3.5 w-3.5" />
+                    {tr('Điền mẫu', 'Sample')}
+                  </Button>
+                  {participantsText.length > 0 && (
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="ghost"
                       size="sm"
-                      className="whitespace-nowrap shrink-0"
-                      onClick={() => fileInputRef.current?.click()}
+                      className="shrink-0 whitespace-nowrap text-slate-500 hover:text-rose-500"
+                      onClick={() => setParticipantsText('')}
                     >
-                      <Upload className="h-3.5 w-3.5" />
-                      Import CSV
+                      <Trash2 className="h-3.5 w-3.5" />
+                      {tr('Xóa', 'Clear')}
                     </Button>
-                  </div>
-                </div>
-
-                <Input
-                  multiline
-                  rows={6}
-                  value={participantsText}
-                  onChange={(e) => setParticipantsText(e.target.value)}
-                  placeholder={tr(
-                    'Nguyễn Văn A\nTrần Thị B\nLê Minh C\n(Mỗi dòng một người hoặc một lựa chọn)',
-                    'Alice\nBob\nCharlie\n(One participant or option per line)',
                   )}
-                />
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".csv,.txt"
+                    onChange={handleCsvFileSelected}
+                    className="hidden"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="shrink-0 whitespace-nowrap"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    Import CSV
+                  </Button>
+                </div>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+              <Input
+                multiline
+                rows={6}
+                value={participantsText}
+                onChange={(e) => setParticipantsText(e.target.value)}
+                placeholder={tr(
+                  'Nguyễn Văn A\nTrần Thị B\nLê Minh C\n(Mỗi dòng một người hoặc một lựa chọn)',
+                  'Alice\nBob\nCharlie\n(One participant or option per line)',
+                )}
+              />
+
+              <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                   <Checkbox
                     checked={optTrimSpaces}
                     onChange={setOptTrimSpaces}
@@ -851,37 +1180,39 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     label={tr('Loại bỏ trùng lặp', 'Remove duplicates')}
                   />
                 </div>
-              </div>
-            )}
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {tr(
-                  'Mỗi phiên bốc thăm sẽ gọi smart contract ProofRandom và nhận số ngẫu nhiên từ Chainlink VRF.',
-                  'Each session calls the ProofRandom smart contract and receives randomness from Chainlink VRF.',
+                {(participantStats.removedDuplicates > 0 || participantStats.removedEmpty > 0) && (
+                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    {tr('Đã lọc:', 'Filtered:')}{' '}
+                    {[
+                      participantStats.removedDuplicates > 0
+                        ? tr(
+                            `${participantStats.removedDuplicates} trùng`,
+                            `${participantStats.removedDuplicates} duplicate(s)`,
+                          )
+                        : '',
+                      participantStats.removedEmpty > 0
+                        ? tr(
+                            `${participantStats.removedEmpty} dòng trống`,
+                            `${participantStats.removedEmpty} blank`,
+                          )
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
                 )}
-              </p>
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                className="shrink-0 whitespace-nowrap"
-                loading={isSubmitting}
-                disabled={isSubmitting}
-              >
-                <Zap className="h-4 w-4 shrink-0" />
-                {tr('Bắt đầu bốc thăm on-chain', 'Start on-chain draw')}
-              </Button>
+              </div>
             </div>
-          </form>
+          )}
         </Card>
 
-        <Card className="flex flex-col justify-between gap-6">
+        <Card className="space-y-6 lg:sticky lg:top-24 lg:col-span-5 lg:self-start xl:col-span-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800/60">
-              <Settings2 className="h-4 w-4 text-primary" strokeWidth={2.2} />
-              <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-white">
-                {tr('Cài đặt chế độ quay', 'Mode settings')}
+            <div className="flex items-center gap-2">
+              <Settings2 className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.2} />
+              <h3 className="text-sm font-extrabold tracking-wider text-slate-800 uppercase dark:text-white">
+                {tr('Cài đặt & Tóm tắt phiên', 'Settings & Summary')}
               </h3>
             </div>
 
@@ -902,34 +1233,78 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             />
           </div>
 
-          <div className="space-y-1.5 border-t border-slate-100 pt-4 text-xs font-semibold text-slate-400 dark:border-slate-800/60 dark:text-slate-500">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {tr(
-                'Ngẫu nhiên bảo mật bởi Chainlink VRF v2.5',
-                'Secured by Chainlink VRF v2.5 randomness',
-              )}
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              {tr(
-                'Tối ưu gas: lưu danh sách qua event DrawCreated',
-                'Gas-optimized: entries stored via DrawCreated events',
-              )}
-            </div>
+          <div className="rounded-xl border border-slate-200/60 bg-slate-50/70 px-4 py-1 dark:border-slate-800/60 dark:bg-slate-950/40">
+            <KeyValueList items={summaryItems} />
+          </div>
+
+          <div className="space-y-3">
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="w-full whitespace-nowrap"
+              loading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              <Zap className="h-4 w-4 shrink-0" />
+              {tr('Bắt đầu bốc thăm on-chain', 'Start on-chain draw')}
+            </Button>
+
+            {activeChainId === 421614 ? (
+              <p className="text-[11px] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
+                {isGasSponsored
+                  ? tr(
+                      'Ví Google trên Arbitrum Sepolia đang được tài trợ phí gas tự động.',
+                      'Your Google wallet on Arbitrum Sepolia has gas fees sponsored automatically.',
+                    )
+                  : tr(
+                      'Testnet: đăng nhập Google để miễn phí gas, hoặc nhận ETH tại ',
+                      'Testnet: sign in with Google for free gas, or get ETH at ',
+                    )}
+                {!isGasSponsored && (
+                  <>
+                    <a
+                      href="https://faucets.chain.link/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-0.5 font-bold text-primary hover:underline"
+                    >
+                      Chainlink <ExternalLink className="h-2.5 w-2.5" />
+                    </a>{' '}
+                    /{' '}
+                    <a
+                      href="https://www.alchemy.com/faucets/arbitrum-sepolia"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-0.5 font-bold text-primary hover:underline"
+                    >
+                      Alchemy <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            ) : (
+              <p className="text-[11px] leading-relaxed font-medium text-slate-500 dark:text-slate-400">
+                {tr(
+                  'Kết quả được bảo chứng bởi Chainlink VRF v2.5 và lưu minh bạch trên Arbitrum.',
+                  'Results are secured by Chainlink VRF v2.5 and recorded publicly on Arbitrum.',
+                )}
+              </p>
+            )}
           </div>
         </Card>
-      </section>
+      </form>
 
       <Card className="overflow-hidden !p-0">
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-800/60">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-4 sm:px-6 dark:border-slate-800/60">
           <h3 className="text-base font-extrabold text-slate-800 dark:text-white">
             {tr('5 Phiên gần đây nhất trên hệ thống', '5 most recent sessions')}
           </h3>
           <button
             type="button"
             onClick={() => onNavigate('/history')}
-            className="inline-flex cursor-pointer items-center gap-0.5 text-xs font-extrabold text-primary hover:underline select-none"
+            className="inline-flex cursor-pointer items-center gap-0.5 text-xs font-extrabold whitespace-nowrap text-primary select-none hover:underline"
           >
             {tr('Xem tất cả lịch sử', 'View all history')}
             <ChevronRight className="h-3.5 w-3.5" />
@@ -940,7 +1315,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           columns={recentColumns}
           data={recentDraws}
           rowKey={(item) => item.requestId}
-          loading={isStatsLoading}
+          loading={isStatsLoading && !hasLoadedStats}
           emptyIcon={<Hash className="h-7 w-7" />}
           emptyTitle={tr('Chưa có phiên bốc thăm nào', 'No draw sessions yet')}
           emptyDescription={tr(

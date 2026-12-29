@@ -1,4 +1,4 @@
-import { Button, Input } from '@/shared/components';
+import { Input, Slider, TabGroup } from '@/shared/components';
 import { useI18n } from '@/core/contexts/i18n.context';
 
 export interface DrawConfigPanelProps {
@@ -59,7 +59,7 @@ export function DrawConfigPanel({
                 'Draw one or more random numbers within your configured Min and Max range.',
               )}
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
               <Input
                 type="number"
                 label={tr('Số tối thiểu (Min)', 'Minimum (Min)')}
@@ -124,8 +124,11 @@ export function DrawConfigPanel({
               'Fair on-chain Rock · Paper · Scissors match between Player and CPU driven by Chainlink VRF.',
             )}
           </p>
-          <div className="rounded-xl border border-slate-200/60 bg-slate-50 p-4 text-center text-xs font-bold text-primary dark:border-slate-800/60 dark:bg-slate-950/40">
-            Player = randomWord % 3 · CPU = (randomWord / 3) % 3
+          <div className="rounded-xl border border-slate-200/60 bg-slate-50 p-3.5 text-center text-xs font-bold text-primary dark:border-slate-800/60 dark:bg-slate-950/40">
+            {tr(
+              'Lượt chọn của Người chơi và Máy được sinh độc lập từ kết quả Chainlink VRF.',
+              'Player and CPU moves are derived independently from Chainlink VRF.',
+            )}
           </div>
         </div>
       )}
@@ -294,23 +297,24 @@ export function DrawConfigPanel({
                   'Seating Chart: Randomly assign seats or desks for classrooms and workshops.',
                 )}
               </p>
-              <div className="space-y-2">
-                <label className="form-label select-none">
-                  {tr('Số cột trong sơ đồ (2 - 8 cột)', 'Grid columns (2 - 8)')}
-                </label>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="range"
-                    min={2}
-                    max={8}
-                    value={seatingCols}
-                    onChange={(e) => onSelectedSkinChange(`Seating-${e.target.value}`)}
-                    className="flex-1 cursor-pointer accent-primary"
-                  />
-                  <span className="w-20 rounded-xl border border-slate-200/60 bg-slate-50 py-1.5 text-center text-xs font-extrabold text-slate-800 dark:border-slate-800/60 dark:bg-slate-950/40 dark:text-white">
-                    {tr(`${seatingCols} Cột`, `${seatingCols} Cols`)}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="form-label select-none">
+                    {tr('Số cột trong sơ đồ (2 – 8)', 'Grid columns (2 – 8)')}
+                  </span>
+                  <span className="text-xs font-extrabold text-primary tabular-nums">
+                    {tr(`${seatingCols} cột`, `${seatingCols} cols`)}
                   </span>
                 </div>
+                <Slider
+                  min={2}
+                  max={8}
+                  step={1}
+                  marks
+                  value={seatingCols}
+                  onChange={(val) => onSelectedSkinChange(`Seating-${val}`)}
+                  formatValue={(v) => tr(`${v} cột`, `${v} cols`)}
+                />
               </div>
             </>
           )}
@@ -354,24 +358,16 @@ export function DrawConfigPanel({
           </p>
           <div className="space-y-2">
             <span className="form-label select-none">{tr('Số mặt xúc xắc', 'Dice sides')}</span>
-            <div className="grid grid-cols-2 gap-2.5">
-              <Button
-                type="button"
-                size="sm"
-                variant={diceSides === 6 ? 'primary' : 'outline'}
-                onClick={() => onDiceSidesChange(6)}
-              >
-                {tr('6 mặt', '6 sides')}
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={diceSides === 20 ? 'primary' : 'outline'}
-                onClick={() => onDiceSidesChange(20)}
-              >
-                {tr('20 mặt', '20 sides')}
-              </Button>
-            </div>
+            <TabGroup
+              flex
+              size="sm"
+              value={diceSides}
+              onChange={onDiceSidesChange}
+              options={[
+                { value: 6, label: tr('6 mặt', '6 sides') },
+                { value: 20, label: tr('20 mặt', '20 sides') },
+              ]}
+            />
           </div>
           <Input
             type="number"
